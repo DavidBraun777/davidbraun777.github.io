@@ -107,13 +107,14 @@ describe('optional portfolio content', () => {
     expect(page.querySelector('#certification-certificate')?.textContent).not.toContain('Expires')
   })
 
-  test('accepted research without a public destination retains its status without fabricating a link', async () => {
+  test('accepted research without a public destination or presentation retains its status without fabricating either', async () => {
     const actual = await vi.importActual<typeof import('@/data/research')>('@/data/research')
-    vi.doMock('@/data/research', () => ({ ...actual, acceptedConferencePapers: actual.acceptedConferencePapers.map(paper => ({ ...paper, href: undefined })) }))
+    vi.doMock('@/data/research', () => ({ ...actual, acceptedConferencePapers: actual.acceptedConferencePapers.map(paper => ({ ...paper, href: undefined, presentation: undefined })) }))
     const { default: Page } = await import('@/app/research/page')
     const page = render(<Page />)
     expect(page.textContent).toContain('Accepted Conference Paper')
     expect(page.textContent).not.toContain('Research status and project context')
+    expect(page.textContent).not.toContain('Presented by coauthor')
   })
 
   test('services render their priced deliverables and optional scoping note', async () => {

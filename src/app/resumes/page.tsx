@@ -7,7 +7,7 @@ import { createPageMetadata } from '@/lib/seo'
 export const metadata: Metadata = createPageMetadata({
   title: 'Résumés & CV',
   description:
-    'David Braun’s Software & Platform Engineering Résumé and AI & Autonomous Systems Research CV, with documents for industry recruiting and academic opportunities.',
+    'David Braun’s Software & Platform Engineering Résumé and AI Research CV, with documents for industry recruiting and academic opportunities.',
   path: '/resumes',
 })
 
@@ -18,7 +18,7 @@ export default function ResumesPage() {
         <PageIntro
           eyebrow="Professional documents"
           title="Résumés & CV"
-          description="Choose the document that fits your opportunity: software and platform engineering experience, or research in AI and autonomous systems."
+          description="Choose the document that fits your opportunity: software and platform engineering experience, or research in reliable AI and information retrieval."
         />
         <section aria-label="Professional documents" className="grid gap-5 lg:grid-cols-2">
           {resumeDocuments.map((document) => <ResumeCard key={document.id} document={document} />)}

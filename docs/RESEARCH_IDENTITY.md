@@ -16,6 +16,19 @@ journal publications. Every rendered peer-reviewed journal work must use an
 allowlisted DOI and the identity associated with that DOI. The integrity tests in
 `src/__tests__/content/research-identity.test.ts` verify this boundary.
 
+## Owner-confirmed application facts
+
+The December 8, 2026 application CV records one Augsburg B.S., awarded in April
+2018, with Mathematics and Computer Science majors and a Physics minor. The
+additional Computer Science major was completed in 2020. The St. Thomas M.S. in
+Artificial Intelligence and Graduate Certificate in Big Data remain expected in
+December 2026 until completion is confirmed.
+
+David confirmed that the Urarina paper was accepted at IEEE LA-CCI 2026 and
+presented by coauthor Michael Dorin. That presentation does not establish
+proceedings publication. Add a DOI or proceedings link only after verification;
+keep unpublished artifacts private unless their release is separately cleared.
+
 ## Namesake boundary
 
 The D. Braun affiliated with the Laboratory for Atmospheric and Space Physics

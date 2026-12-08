@@ -28,9 +28,9 @@ export const industryResume = {
 export const researchCv: ResumeDocument = {
   id: 'ai-research',
   kind: 'Research CV',
-  title: 'AI & Autonomous Systems Research CV',
+  title: 'AI Research CV',
   description:
-    'Research experience in autonomous systems, information retrieval, scientific computing, and applied artificial intelligence.',
+    'Research experience in low-resource information retrieval, reliable AI, simulation-based evaluation, and scientific computing.',
   audience: 'For research positions, professors, and Ph.D. admissions',
   href: '/resumes/David-J-Braun-CV-AI-Research-2026.pdf',
   requestHref: '/contact?type=research',

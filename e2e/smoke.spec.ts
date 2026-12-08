@@ -493,10 +493,12 @@ test.describe('Smoke tests', () => {
 
     const augsburgCard = page.locator('article').filter({
       has: page.getByRole('heading', {
-        name: 'Bachelor of Science (B.S.) in Mathematics, Physics, and Computer Science',
+        name: 'Bachelor of Science (B.S.) in Mathematics and Computer Science',
       }),
     })
     await expect(augsburgCard).toContainText('2014 to 2020')
+    await expect(augsburgCard).toContainText('awarded in April 2018')
+    await expect(augsburgCard).toContainText('minor: Physics')
     await expect(
       page.getByRole('link', { name: /^discuss a role$/i }).first()
     ).toHaveAttribute('href', '/contact?type=employment')

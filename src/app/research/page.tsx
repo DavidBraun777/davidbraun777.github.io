@@ -10,6 +10,7 @@ import {
   conferenceAbstracts,
   peerReviewedPublications,
   professionalAffiliations,
+  proposedDoctoralResearch,
   researchAreas,
   researchProfileLinks,
 } from '@/data/research'
@@ -30,7 +31,7 @@ export default function ResearchPage() {
         <PageIntro
           eyebrow="Research"
           title="Research across artificial intelligence, language, and physical systems."
-          description="Research informs how I evaluate evidence, retrieval quality, uncertainty, and system limits. Current work includes hybrid information retrieval for Urarina–Spanish archival material while I pursue a Master of Science in Artificial Intelligence at the University of St. Thomas."
+          description={`${proposedDoctoralResearch} My current work includes hybrid information retrieval for Urarina–Spanish archives while I complete an M.S. in Artificial Intelligence at the University of St. Thomas.`}
           actions={[
             { label: 'Discuss Research', href: '/contact?type=research' },
             {
@@ -125,6 +126,11 @@ export default function ResearchPage() {
                 <p className="mt-2 text-sm leading-7 text-text-secondary">
                   {paper.venue} · {paper.status}
                 </p>
+                {paper.presentation ? (
+                  <p className="mt-2 text-sm leading-7 text-text-secondary">
+                    {paper.presentation}
+                  </p>
+                ) : null}
                 <div className="mt-5 flex flex-wrap gap-2">
                   {paper.areas.map((area) => (
                     <Badge key={area} variant="secondary">

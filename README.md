@@ -106,8 +106,9 @@ and the [maintenance guide](docs/maintenance.md).
 
 ## Résumés and research CV
 
-`/resumes` is the document directory. Both current PDFs were explicitly cleared
-by the owner on October 27, 2026 and remain unchanged:
+`/resumes` is the document directory. The owner requested updated public PDFs on
+December 8, 2026. The research CV matches the approved application CV; the industry
+résumé retains its employment focus with corrected education and research facts:
 
 - `/resumes/David-J-Braun-Resume-Software-Platform-2026.pdf`
 - `/resumes/David-J-Braun-CV-AI-Research-2026.pdf`

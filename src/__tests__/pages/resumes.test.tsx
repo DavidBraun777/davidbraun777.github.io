@@ -36,7 +36,7 @@ describe('résumé and CV directory', () => {
     expect(resumeDocuments.map(({ id }) => id)).toEqual(['software-platform', 'ai-research'])
     expect(resumeDocuments.map(({ title }) => title)).toEqual([
       'Software & Platform Engineering Résumé',
-      'AI & Autonomous Systems Research CV',
+      'AI Research CV',
     ])
     expect(industryResume.href).toBe(industryPath)
     expect(legacyResumeUrls).toEqual(['/resume.pdf', '/David-J-Braun-Resume-2026.pdf'])
@@ -57,8 +57,8 @@ describe('résumé and CV directory', () => {
     expect(publicFiles.filter((path) => /\.(?:docx?|odt|tex)$|staging|manuscript/i.test(path))).toEqual([])
   })
 
-  // On 2026-10-27, pdfinfo and strict pypdf parsing confirmed two pages each;
-  // extracted text and all rendered pages were reviewed before user clearance.
+  // The fixture records the review date and strict parsing of two-page PDFs;
+  // extracted text and all rendered pages were reviewed for the requested update.
   // The hash pins those exact reviewed bytes rather than pretending to parse PDFs.
   test.each(reviewedResumes.documents)('preserves the reviewed $pages-page file $href', ({ href, sha256 }) => {
     const bytes = readFileSync(resolve(process.cwd(), 'public', href.slice(1)))

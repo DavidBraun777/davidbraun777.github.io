@@ -55,11 +55,11 @@ export const education: Education[] = [
     institution: 'Augsburg University',
     institutionUrl: 'https://www.augsburg.edu/',
     degree: 'Bachelor of Science (B.S.)',
-    field: 'Mathematics, Physics, and Computer Science',
+    field: 'Mathematics and Computer Science',
     startDate: '2014',
     endDate: '2020',
     description:
-      'One Bachelor of Science degree with majors in Mathematics, Physics, and Computer Science.',
+      'One Bachelor of Science degree, awarded in April 2018. Majors: Mathematics and Computer Science; minor: Physics. The additional Computer Science major was completed in 2020.',
   },
 ]
 

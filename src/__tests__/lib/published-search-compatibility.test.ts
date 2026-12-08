@@ -70,6 +70,12 @@ import type { SearchIndex } from '@/lib/search/types'
 // placeholders no longer publish search targets. Time2Move, Matt Laur, and ARK
 // manifests stay exact, as do seven sampled queries. Other changed manifests
 // reflect evidence labels and removal of generic unpublished sections.
+// Reviewed the application-consistency update against master a718da8 on 2026-12-08.
+// Five records changed: Research, Resumes, Urarina, Augsburg education, and the
+// research CV. All 551 record identities/order, every destination and all project
+// manifests stay exact. AI gains the Research overview; AI, ML and research
+// snippets reflect the corrected copy. Existing scores/order and 17 other sampled
+// queries remain unchanged.
 function canonical(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonical)
   if (value && typeof value === 'object') return Object.fromEntries(
@@ -91,12 +97,12 @@ const queries = [
   ["Time2Move",5,"32187ba37ad5969becb3e6c1f8a04d386ebc1dc20e1ffbc5c30b1cfba300105c"],
   ["property inquiry",1,"e7e822d9b3639aed62b3db76fa9b174e79706faa1d2863caac9f84f9331024c2"],
   ["work arrives unevenly",2,"838a2a186ddf11d069b795a3e58217b172fae0d517dffea6f1e1004ad3cbedc9"],
-  ["AI",34,"3affe02babf777506db250b615f4256931f6e76ce16fca2591a97392ac96c0bc"],
-  ["ML",3,"11bd4b9108b2a67cbcc441f5d31373d9a8f125b6a4f70c16789b00bf7065db77"],
+  ["AI",35,"69169164e5c23cf5410c983c45b14b88d106c6f7c64f442de6c41e2c56f90ea1"],
+  ["ML",3,"961686f9c58eb0df13f0e9f7a8d6a374462db1d24cc72790d5d615386890281c"],
   ["Next.js",12,"3525345bcebc41134fd987d86f7bf0029f6745ef2c24664b6416f8cf9daf4b32"],
   ["Urarina",1,"8bd51e9b2651570c1fe0c8926a4124211740fbe9a23d48219c952d41a854e866"],
   ["VIFG",7,"dde44002c6ba93fa217d14f314a24c19f73a6b95d65933ea078b4a09eb4e1c35"],
-  ["research",17,"1b8fd54ca2d33e7d620806f419a8db08b58c1b490297d64aa9d439ac45158640"],
+  ["research",17,"ad3453945e8e921af4617c4efd920823f41f1e4564a83d0b2cd4623e3be7c65b"],
   ["semantic retrieval",2,"8fcaf82a1e9c9489d792d3982bdf10e7922b2b07de2b49877304f1bda68ab763"],
   ["automation workflow",14,"42d6f004d09197bf016ab7c80a430f4ee51e8fea3060c53b0acbfbbd2d50fedb"],
   ["data platform",10,"9c9c4de03b75afd0aeb28fea0ce171e11ae20d495d7c82182b9851c448842b6e"],
@@ -107,7 +113,7 @@ const queries = [
 describe('published search compatibility with ba84b4d and reviewed editorial updates', () => {
   test('preserves all public records, destinations and project target metadata', () => {
     expect(index.records).toHaveLength(551)
-    expect(digest(index)).toBe('f9446f659c19ffd14a05d41cdb4871f7b302e55d1511eb6d5ad19e68a05d735c')
+    expect(digest(index)).toBe('7e1f61806c15406782b4fd3e727a0a016444eb987af304604982098ba3830267')
     const inventory = index.records.map(record => ({ id: record.id, href: record.href, destination: record.destination, cells: record.cells }))
     expect(index.records.reduce((count, record) => count + Number(!!record.destination) + (record.cells?.length ?? 0), 0)).toBe(513)
     expect(digest(inventory)).toBe('c038b9bed6c9d9d70c0462d2e9be1d995c6c0ba33c4f6ff00f66a4a1be71dd1a')
