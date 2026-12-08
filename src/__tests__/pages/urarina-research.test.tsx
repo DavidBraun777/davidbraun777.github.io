@@ -37,7 +37,7 @@ function renderPage(page: React.ReactNode) {
 }
 
 describe('Urarina research disclosure boundary', () => {
-  test('shows acceptance, collaborators, and a visible explanation for withholding details', () => {
+  test('shows acceptance, presentation, collaborators, and the remaining publication boundary', () => {
     const page = renderPage(<UrarinaResearchPage />)
     const status = page.querySelector('[aria-labelledby="research-status"]')
     const note = page.querySelector('[aria-labelledby="publication-note"]')
@@ -47,15 +47,16 @@ describe('Urarina research disclosure boundary', () => {
     expect(status?.textContent).toContain('David Braun and Prof. Michael Dorin')
     expect(status?.textContent).toContain('LA-CCI')
     expect(status?.textContent).toContain(
-      'Conference paper accepted; presentation/publication forthcoming'
+      'Accepted at IEEE LA-CCI 2026; presented by coauthor Michael Dorin.'
     )
     expect(status?.textContent).toContain('EasyChair')
     expect(note?.textContent).toMatch(
-      /technical details and research results are intentionally being withheld/i
+      /technical details and research artifacts are not reproduced here/i
     )
-    expect(note?.textContent).toMatch(/only high-level project context/i)
+    expect(note?.textContent).toMatch(/high-level project context/i)
+    expect(note?.textContent).toMatch(/proceedings link or DOI will be added when verified/i)
     expect(note?.closest('[hidden], [aria-hidden="true"], .hidden, .sr-only')).toBeNull()
-    // The publication embargo applies to the current work. Earlier publications
+    // Presentation does not establish proceedings publication. Earlier works
     // remain explicitly identified and attributed in their own section below.
     page.querySelector('[aria-labelledby="research-lineage"]')?.remove()
     expect(page.textContent).not.toMatch(/\bpublished\b|peer-reviewed publication/i)
@@ -132,8 +133,8 @@ describe('Urarina research disclosure boundary', () => {
   test('uses conservative website metadata and the existing generic social images', () => {
     expect(metadata.title).toBe(publicTitle)
     expect(metadata.alternates?.canonical).toBe(researchPath)
-    expect(metadata.description).toMatch(/accepted for IEEE LA-CCI 2026/i)
-    expect(metadata.description).toMatch(/presentation\/publication forthcoming/i)
+    expect(metadata.description).toMatch(/accepted at IEEE LA-CCI 2026/i)
+    expect(metadata.description).toMatch(/presented by coauthor Michael Dorin/i)
     expect(metadata.openGraph).toMatchObject({
       type: 'website',
       url: researchPath,

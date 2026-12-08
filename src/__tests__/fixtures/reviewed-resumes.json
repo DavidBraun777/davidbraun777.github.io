@@ -1,16 +1,16 @@
 {
-  "reviewedOn": "2026-10-27",
-  "review": "User cleared public release. pdfinfo and strict pypdf parsing verified exactly two pages per PDF; extracted text and all rendered pages were reviewed.",
+  "reviewedOn": "2026-12-08",
+  "review": "User requested the public replacements. Strict pypdf parsing verified exactly two pages per PDF; extracted text and all rendered pages were reviewed. The research CV is byte-identical to the approved application CV.",
   "documents": [
     {
       "href": "/resumes/David-J-Braun-Resume-Software-Platform-2026.pdf",
       "pages": 2,
-      "sha256": "9a237ed1dcb244d86cd4e9d294baf46b013a6bfef955c9df33077ed73712f403"
+      "sha256": "08cfe6f14beced9cef40c6a4bb0289aee854cbfb7e408218ac72709604a353bd"
     },
     {
       "href": "/resumes/David-J-Braun-CV-AI-Research-2026.pdf",
       "pages": 2,
-      "sha256": "145de75da653ef49e65962d2c6abaf857cdd4ca1d1ae5b80ea1bb7d24052c6d9"
+      "sha256": "e96672925ce6f276508ac33d7d44d5132d6f5a70d37c3edfa0d8a6323d42b39a"
     }
   ]
 }

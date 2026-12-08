@@ -6,7 +6,7 @@ export const urarinaResearch = {
   subtitle:
     'Graduate research exploring information retrieval for a multimodal Urarina–Spanish archival collection at the University of St. Thomas.',
   description:
-    'High-level project context for University of St. Thomas graduate research on information retrieval for a multimodal Urarina–Spanish archival collection. A resulting conference paper is accepted for IEEE LA-CCI 2026; presentation/publication forthcoming.',
+    'University of St. Thomas research on information retrieval for Urarina–Spanish archives. Accepted at IEEE LA-CCI 2026; presented by coauthor Michael Dorin.',
   institution: 'University of St. Thomas',
   researchers: 'David Braun and Prof. Michael Dorin',
   links: {
@@ -14,15 +14,15 @@ export const urarinaResearch = {
     collaborator: 'https://researchonline.stthomas.edu/esploro/profile/michael_dorin',
   },
   area: 'Information Retrieval / Low-Resource Language Archives',
-  status: 'Conference paper accepted; presentation/publication forthcoming',
+  status: 'Accepted at IEEE LA-CCI 2026; presented by coauthor Michael Dorin.',
   acceptance:
-    'A conference paper resulting from this research has been accepted for IEEE LA-CCI 2026.',
+    'The conference paper was accepted at IEEE LA-CCI 2026 and presented by coauthor Michael Dorin.',
   publicationNote:
-    'Technical details and research results are intentionally being withheld until the conference presentation/publication process is complete. This page currently provides only high-level project context.',
+    'The paper was presented at IEEE LA-CCI 2026. A proceedings link or DOI will be added when verified. This page provides high-level project context; technical details and research artifacts are not reproduced here.',
   overview:
     'This graduate research examines information retrieval in the context of a historical multimodal Urarina–Spanish archival collection. The work considers how modern retrieval approaches may help make low-resource linguistic materials easier to search and study while accounting for the limitations of historical and heterogeneous archival data.',
   context:
-    'The project builds on a broader effort to preserve and make historical Urarina linguistic materials more usable for research. My contribution focuses on information-retrieval research conducted with Prof. Michael Dorin at the University of St. Thomas.',
+    'The project builds on a broader effort to preserve and make historical Urarina linguistic materials more usable for research. In collaboration with Prof. Michael Dorin at the University of St. Thomas, I designed and implemented the retrieval study, built the pipeline, designed the evaluations, interpreted the results, and wrote the manuscript.',
   lineage: {
     introduction:
       'This research builds on earlier public work involving the preservation, digitization, and restoration of Urarina archival materials. The publications below provide background on that broader effort and were authored by other researchers; they should not be interpreted as publications authored by me or as results from the current LA-CCI research.',
@@ -53,7 +53,7 @@ export const urarinaResearch = {
     'Conference manuscript prepared',
     'Submitted through EasyChair',
     'Accepted for IEEE LA-CCI 2026',
-    'Conference presentation / publication forthcoming',
+    'Presented at IEEE LA-CCI 2026 by coauthor Michael Dorin',
   ],
   conference: {
     name: 'IEEE Latin American Conference on Computational Intelligence (LA-CCI) 2026',

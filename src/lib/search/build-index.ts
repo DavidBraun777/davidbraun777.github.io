@@ -77,13 +77,13 @@ function researchRecords(): SearchRecord[] {
         research.conference.name, research.conference.location, research.conference.dates,
         research.conference.platformDescription, research.lineage.introduction,
         ...research.lineage.references.map(reference => text(reference.title, reference.authors, reference.year, reference.source, reference.description)),
-        ...research.journey, accepted?.authors, accepted?.venue, accepted?.status),
+        ...research.journey, accepted?.authors, accepted?.venue, accepted?.status, accepted?.presentation),
     },
     ...acceptedConferencePapers.filter(paper => paper.href !== research.path).map((paper): SearchRecord => ({
       id: `research-${paper.id}`, title: paper.title,
       href: paper.href ?? `/research#research-${paper.id}`, type: 'Research',
       description: `${paper.venue} · ${paper.status}`, tags: paper.areas,
-      headings: ['Accepted Conference Paper'], body: text(paper.authors, paper.year),
+      headings: ['Accepted Conference Paper'], body: text(paper.authors, paper.year, paper.presentation),
     })),
     ...peerReviewedPublications.map((publication): SearchRecord => ({
       id: `research-${publication.id}`, title: publication.title,

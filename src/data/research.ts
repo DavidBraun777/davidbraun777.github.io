@@ -3,6 +3,9 @@ import { urarinaResearch } from '@/data/urarina-research'
 
 export type { ResearchProfileLink } from '@/data/social-links'
 
+export const proposedDoctoralResearch =
+  'My proposed doctoral research focuses on reliable AI that checks its conclusions against evidence, beginning with languages that have limited digital resources.'
+
 export interface AcceptedConferencePaper {
   id: string
   title: string
@@ -10,6 +13,7 @@ export interface AcceptedConferencePaper {
   authors: string
   venue: string
   status: 'Accepted Conference Paper'
+  presentation?: string
   year: string
   areas: string[]
 }
@@ -88,6 +92,7 @@ export const acceptedConferencePapers: AcceptedConferencePaper[] = [
     authors: 'David Braun and Michael Dorin',
     venue: 'IEEE LA-CCI 2026',
     status: 'Accepted Conference Paper',
+    presentation: 'Presented by coauthor Michael Dorin at IEEE LA-CCI 2026.',
     year: '2026',
     areas: [
       'Information Retrieval',

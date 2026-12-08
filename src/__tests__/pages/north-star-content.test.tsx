@@ -32,6 +32,9 @@ describe('north-star page content', () => {
     )
     expect(markup).toContain('October 2022 to March 2024')
     expect(markup).toContain('2014 to 2020')
+    expect(markup).toContain('awarded in April 2018')
+    expect(markup).toContain('Majors: Mathematics and Computer Science; minor: Physics.')
+    expect(markup).toContain('additional Computer Science major was completed in 2020')
     expect(markup).toContain('Discuss a Role')
     expect(markup).toContain('Read the full career through-line')
   })
@@ -70,6 +73,8 @@ describe('north-star page content', () => {
 
     expect(markup).toContain('not presented as full machine translation')
     expect(markup).toContain('Accepted Conference Paper')
+    expect(markup).toContain('Presented by coauthor Michael Dorin at IEEE LA-CCI 2026.')
+    expect(markup).toContain('My proposed doctoral research focuses on reliable AI that checks its conclusions against evidence, beginning with languages that have limited digital resources.')
     expect(markup).toContain('Peer-Reviewed Journal Article')
     expect(markup).toContain('REPT and MagEIS')
     expect(markup).toContain('How I label and verify technical work')

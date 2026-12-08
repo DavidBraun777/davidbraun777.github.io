@@ -1,5 +1,6 @@
 import { profile } from '@/data/profile'
 import { consultingEngagements, fullTimeRoleFamilies } from '@/data/career-story'
+import { proposedDoctoralResearch } from '@/data/research'
 import type { SearchRecord } from './types'
 
 // Only public routes belong here. Collection-backed detail records are generated
@@ -19,7 +20,7 @@ export const staticSearchPages: SearchRecord[] = [
   {
     id: 'page-research', title: 'Research', href: '/research', type: 'Page',
     description: 'Artificial intelligence and systems research by David Braun, including information retrieval for low-resource-language archives and peer-reviewed space-physics work.',
-    tags: [], headings: ['Research Profiles', 'Research context', 'Research Areas', 'Accepted Conference Paper', 'Peer-Reviewed Journal Article', 'Conference Abstracts', 'Professional Affiliations'], body: '',
+    tags: [], headings: ['Research Profiles', 'Research context', 'Research Areas', 'Accepted Conference Paper', 'Peer-Reviewed Journal Article', 'Conference Abstracts', 'Professional Affiliations'], body: proposedDoctoralResearch,
   },
   {
     id: 'page-experience', title: 'Experience', href: '/experience', type: 'Page',
@@ -38,7 +39,7 @@ export const staticSearchPages: SearchRecord[] = [
   },
   {
     id: 'page-resumes', title: 'Résumés & CV', href: '/resumes', type: 'Page',
-    description: 'Choose the document that fits your opportunity: software and platform engineering experience, or research in AI and autonomous systems.',
+    description: 'Choose the document that fits your opportunity: software and platform engineering experience, or research in reliable AI and information retrieval.',
     tags: ['Résumé', 'CV'], headings: ['Professional documents'], body: '',
   },
   {
