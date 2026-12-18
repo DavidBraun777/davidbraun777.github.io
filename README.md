@@ -37,7 +37,7 @@ framework behavior.
 | Styling and motion | Tailwind CSS 4, CSS theme variables, Framer Motion |
 | Writing | Local MDX, `gray-matter`, `next-mdx-remote` |
 | Search | Static local index, fetched when search is first opened |
-| Contact | Server validation, Resend, Upstash Redis rate limiting in production |
+| Contact | Server validation, Resend, Vercel Firewall rate limiting on dbraun.io |
 | Verification | ESLint, TypeScript, Vitest/V8, Playwright, axe, bundle budget |
 | Delivery and analysis | Vercel, GitHub Actions, CodeQL, Dependabot, SonarQube Cloud |
 
@@ -135,13 +135,15 @@ identifier are public by design; never put secrets in those values.
 | `CONTACT_NOTIFICATION_EMAIL` | Preferred recipient; `CONTACT_EMAIL` is the legacy fallback |
 | `CONTACT_FROM_EMAIL`, `CONTACT_FROM_NAME` | Verified Resend sender; defaults are in `src/lib/resend.ts` |
 | `CAL_LINK` | Optional HTTP(S) scheduling URL; no booking link is shown without a valid URL |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Required rate-limit store when `NODE_ENV=production`, including Vercel Preview |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Required for Vercel Preview and other production builds outside Vercel production |
 | `NEXT_PUBLIC_GA_ID` | Optional GA4 measurement ID; unset disables the analytics component |
 
-Production contact requests fail closed with HTTP 503 when Redis protection is
-missing or unavailable; only development/tests use the memory fallback. Enable
-Vercel system environment variables: only `VERCEL=1` deployments trust the managed
+Enable Vercel system environment variables. With `VERCEL=1` and
+`VERCEL_ENV=production`, the contact API checks the published `dbraun-contact`
+Firewall rule on www.dbraun.io. Only Vercel deployments trust the managed
 client-IP header. Do not set that flag manually on another host.
+Missing or unavailable protection returns HTTP 503 before email delivery.
+Only development and tests use the memory fallback.
 
 A successful build does **not** prove email delivery, valid service credentials,
 or production rate limiting. Use the controlled deployment checks in

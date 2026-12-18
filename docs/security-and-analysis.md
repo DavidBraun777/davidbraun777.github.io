@@ -78,9 +78,15 @@ retains server-side validation and size limits, HTML escaping, fixed recipient
 configuration, distributed production rate limiting and provider idempotency.
 Only Vercel's managed client-IP header is trusted when `VERCEL=1`.
 
-Production, including Vercel Preview, requires working Upstash REST credentials.
-Missing or unavailable rate-limit protection returns HTTP 503 before delivery;
-only development and tests use the memory fallback. Resend requires a valid API
+On Vercel production, keep system environment variables enabled and publish the
+`@vercel/firewall` rate limit with ID `dbraun-contact` on the www.dbraun.io
+project. Use an API-controlled key, a fixed window of five attempts per 60 seconds
+and HTTP 429. Only the contact POST handler calls this rule, keyed by the
+normalized client IP. Vercel Preview and other production builds outside Vercel
+production still require working Upstash REST credentials.
+
+Missing or unavailable rate-limit protection returns HTTP 503 before delivery.
+Only development and tests use the memory fallback. Resend requires a valid API
 key, recipient and verified sender. Keep all credentials server-only.
 
 Before claiming a production contact flow is verified:

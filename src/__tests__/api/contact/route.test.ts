@@ -65,6 +65,7 @@ describe('POST /api/contact', () => {
     vi.stubEnv('CONTACT_FROM_NAME', 'dbraun.io Contact')
     vi.stubEnv('VERCEL_URL', '')
     vi.stubEnv('VERCEL', '')
+    vi.stubEnv('VERCEL_ENV', '')
     vi.stubEnv('NODE_ENV', 'test')
     // Ensure Upstash is never used in unit tests, regardless of env
     vi.stubEnv('UPSTASH_REDIS_REST_URL', '')
@@ -74,6 +75,7 @@ describe('POST /api/contact', () => {
   afterEach(() => {
     vi.restoreAllMocks()
     vi.unstubAllEnvs()
+    vi.unstubAllGlobals()
   })
 
   it('returns 500 when RESEND_API_KEY is missing', async () => {
@@ -126,6 +128,69 @@ describe('POST /api/contact', () => {
     expect(Number(res.headers.get('Retry-After'))).toBeGreaterThan(0)
     expect(Number(res.headers.get('Retry-After'))).toBeLessThanOrEqual(60)
     expect(mockSend).toHaveBeenCalledTimes(5)
+  })
+
+  describe('Vercel contact protection', () => {
+    const headers = {
+      origin: 'https://www.dbraun.io',
+      host: 'untrusted.example',
+      cookie: 'session=private',
+      'x-forwarded-for': '198.51.100.3',
+      'x-vercel-forwarded-for': '::ffff:192.0.2.45',
+    }
+    const firewall = vi.fn<typeof fetch>()
+
+    beforeEach(() => {
+      vi.stubEnv('NODE_ENV', 'production')
+      vi.stubEnv('VERCEL', '1')
+      vi.stubEnv('VERCEL_ENV', 'production')
+      vi.stubGlobal('fetch', firewall.mockReset())
+    })
+
+    it('sends once without Redis after the live rule allows the trusted client IP', async () => {
+      firewall.mockResolvedValue(new Response(null, { status: 204 }))
+      const res = await POST(createRequest(validBody, headers))
+      expect(res.status).toBe(200)
+      expect(mockSend).toHaveBeenCalledOnce()
+      expect(firewall).toHaveBeenCalledOnce()
+      const [url, init] = firewall.mock.calls[0]
+      expect(url).toBe('https://www.dbraun.io/.well-known/vercel/rate-limit-api/dbraun-contact')
+      const sent = new Headers(init?.headers)
+      expect(sent.get('x-vercel-rate-limit-key')).toMatch(/^192\.0\.2\.45-/)
+      expect(sent.has('x-rr-cookie')).toBe(false)
+      expect(sent.has('x-rr-x-forwarded-for')).toBe(false)
+      expect(init?.signal).toBeInstanceOf(AbortSignal)
+    })
+
+    it('returns a one-minute retry window without sending when the rule blocks the IP', async () => {
+      firewall.mockResolvedValue(new Response(null, { status: 429 }))
+      const res = await POST(createRequest(validBody, headers))
+      expect(res.status).toBe(429)
+      expect(res.headers.get('Retry-After')).toBe('60')
+      expect(mockSend).not.toHaveBeenCalled()
+    })
+
+    it.each([403, 404, 500])('fails closed on a firewall service error (%i)', async status => {
+      firewall.mockResolvedValue(new Response(null, { status }))
+      const res = await POST(createRequest(validBody, headers))
+      expect(res.status).toBe(503)
+      expect(mockSend).not.toHaveBeenCalled()
+    })
+
+    it('fails closed when the firewall times out', async () => {
+      firewall.mockRejectedValue(new DOMException('timeout', 'TimeoutError'))
+      const res = await POST(createRequest(validBody, headers))
+      expect(res.status).toBe(503)
+      expect(mockSend).not.toHaveBeenCalled()
+    })
+
+    it('keeps preview traffic out of the production rule', async () => {
+      vi.stubEnv('VERCEL_ENV', 'preview')
+      const res = await POST(createRequest(validBody, headers))
+      expect(res.status).toBe(503)
+      expect(firewall).not.toHaveBeenCalled()
+      expect(mockSend).not.toHaveBeenCalled()
+    })
   })
 
   it('fails closed with 503 when production distributed protection is not configured', async () => {
