@@ -76,6 +76,10 @@ import type { SearchIndex } from '@/lib/search/types'
 // manifests stay exact. AI gains the Research overview; AI, ML and research
 // snippets reflect the corrected copy. Existing scores/order and 17 other sampled
 // queries remain unchanged.
+// Reviewed the RAGeATM ladder restoration against master bcc412d on 2026-12-17.
+// All 551 prior records retain their URLs and relative order, including every
+// published project anchor. Only RAGeATM changes (11 records updated, 16 added).
+// Other projects and all non-RAGeATM results in the 20 queries remain identical.
 function canonical(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonical)
   if (value && typeof value === 'object') return Object.fromEntries(
@@ -88,37 +92,37 @@ let index: SearchIndex
 beforeAll(async () => { index = await buildSearchIndex() })
 
 const queries = [
-  ["BM25",2,"440da89ab9e5fe3da72653315846865e8edea43f0f7c1ca4263110b471279685"],
-  ["RAGeATM BM25",3,"957260454bfbbe59d0de5c19b14fbe8c3b6ad1f8da67123a721e48abeb5cdeab"],
-  ["RAGeATM",4,"8df1b0224dbebf587b46e9c80183efeb5ee5fe74c55215b8707e10388e272662"],
-  ["Static embeddings",1,"7f69323d6d7b8b0e8cc97c8f7b28211cc36524277cde14abd4928c4ee87a65a1"],
-  ["BM25 keyword",1,"f1586054eb7b9a219a9079d1a91d503e919864fc385d3a930d54fcde3efb34d6"],
-  ["BM25 weak",1,"07974c6c00835b6b6125de33e7fae4406ed7d38e11fdc9d76a221e4d9efca211"],
+  ["BM25",3,"ad756a399749d71db3c77a4427c617d7bc345eaa5e99e64e9717e29a37444483"],
+  ["RAGeATM BM25",4,"403933753c3031515db1a47980de97dcf987641010082af31ee11ace3c1faa33"],
+  ["RAGeATM",6,"6f16e08958c8bd541c69a24fa92564fc353aa8c5396e6c0a3d9df775a2c2dc63"],
+  ["Static embeddings",1,"c668f80143157b39867a49d533f45cf0c69263afede4ae1b7eb91cc1e85c379b"],
+  ["BM25 keyword",1,"47cced000f89944866711c99a9331ad9f0fdcfd86ae4d61707cdc2ce690f15ae"],
+  ["BM25 weak",2,"72ed616f9318954b1becb558c3b9ac9085d22f707b438f11e1e7f30380799c21"],
   ["Time2Move",5,"32187ba37ad5969becb3e6c1f8a04d386ebc1dc20e1ffbc5c30b1cfba300105c"],
   ["property inquiry",1,"e7e822d9b3639aed62b3db76fa9b174e79706faa1d2863caac9f84f9331024c2"],
   ["work arrives unevenly",2,"838a2a186ddf11d069b795a3e58217b172fae0d517dffea6f1e1004ad3cbedc9"],
-  ["AI",35,"69169164e5c23cf5410c983c45b14b88d106c6f7c64f442de6c41e2c56f90ea1"],
+  ["AI",36,"b3fe01db3e9995ccc9cec06c6ebb98d0420ecde6d864c22469a5c0a2b94032fa"],
   ["ML",3,"961686f9c58eb0df13f0e9f7a8d6a374462db1d24cc72790d5d615386890281c"],
   ["Next.js",12,"3525345bcebc41134fd987d86f7bf0029f6745ef2c24664b6416f8cf9daf4b32"],
   ["Urarina",1,"8bd51e9b2651570c1fe0c8926a4124211740fbe9a23d48219c952d41a854e866"],
   ["VIFG",7,"dde44002c6ba93fa217d14f314a24c19f73a6b95d65933ea078b4a09eb4e1c35"],
-  ["research",17,"ad3453945e8e921af4617c4efd920823f41f1e4564a83d0b2cd4623e3be7c65b"],
-  ["semantic retrieval",2,"8fcaf82a1e9c9489d792d3982bdf10e7922b2b07de2b49877304f1bda68ab763"],
-  ["automation workflow",14,"42d6f004d09197bf016ab7c80a430f4ee51e8fea3060c53b0acbfbbd2d50fedb"],
-  ["data platform",10,"9c9c4de03b75afd0aeb28fea0ce171e11ae20d495d7c82182b9851c448842b6e"],
+  ["research",20,"85b54c051d41b7e7a35d47bf330bd0d9de2abc256ed4baf80421986d02759285"],
+  ["semantic retrieval",4,"6721883c4454c9a2f0547904fd43be2f675c23b2f2bc6c1c3bce81ab03960d77"],
+  ["automation workflow",15,"582ee9c734930496dfee8d3f8c3913a2e94fa7ab1e26ba32d59ca6d30b538459"],
+  ["data platform",11,"def0943362c8d8549b032bf74e87f456fc2596711821468a230b9735c899d188"],
   ["north star",0,"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"],
   ["zzzz-no-match",0,"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"],
 ] as const
 
 describe('published search compatibility with ba84b4d and reviewed editorial updates', () => {
   test('preserves all public records, destinations and project target metadata', () => {
-    expect(index.records).toHaveLength(551)
-    expect(digest(index)).toBe('7e1f61806c15406782b4fd3e727a0a016444eb987af304604982098ba3830267')
+    expect(index.records).toHaveLength(567)
+    expect(digest(index)).toBe('cc2f3af5ca250a21ffee22bad966329002b0eee5a6cefb595a3e0285a83ead98')
     const inventory = index.records.map(record => ({ id: record.id, href: record.href, destination: record.destination, cells: record.cells }))
-    expect(index.records.reduce((count, record) => count + Number(!!record.destination) + (record.cells?.length ?? 0), 0)).toBe(513)
-    expect(digest(inventory)).toBe('c038b9bed6c9d9d70c0462d2e9be1d995c6c0ba33c4f6ff00f66a4a1be71dd1a')
+    expect(index.records.reduce((count, record) => count + Number(!!record.destination) + (record.cells?.length ?? 0), 0)).toBe(611)
+    expect(digest(inventory)).toBe('a51e921514ea699b3b61f9470f79dafa0f6bccd0679d7863528c3c8a31ba0f47')
     const projects = allSystems.map(system => ({ id: system.id, destinations: createProjectContent(system).destinations }))
-    expect(digest(projects)).toBe('4c41ead1b27ba12f16fd1419cf0b92f0ccd21e0464bb48652dec82c4b410aeb4')
+    expect(digest(projects)).toBe('b0e8539a8956dd4a7180b7128c23c6b4413c8aa7e4370c6ac0128c68ea2f4adc')
   })
 
   test.each(queries)('preserves ordered results, scores, selected targets and snippets for %s', (query, count, expected) => {

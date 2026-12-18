@@ -14,19 +14,31 @@ async function renderPage(slug: string) {
 }
 
 describe('case-study evidence boundaries', () => {
-  test('describes RAG retrieval tradeoffs without invented capability scores or a universal ladder', async () => {
+  test('keeps the 12-level roadmap distinct from measured RAGeATM results', async () => {
     const page = await renderPage('rageatm')
-    const comparison = page.querySelector('#content-retrieval-ladder')!
-    expect(comparison.textContent).toContain('RAGeATM implements TF-IDF')
-    expect(comparison.textContent).toContain('not implemented features or a universal ranking')
-    expect(comparison.textContent).not.toMatch(/\d\s*%|human\s+reason|capability ladder/i)
-    expect(comparison.querySelectorAll('thead th')).toHaveLength(4)
+    const panel = page.querySelector('details#content-retrieval-ladder')!
+    expect(panel.hasAttribute('open')).toBe(false)
+    expect(panel.querySelector('summary')?.textContent).toContain('Future Work: Retrieval Capability Ladder')
+    const table = panel.querySelector('#content-retrieval-level table')!
+    const note = panel.querySelector('#content-retrieval--heuristic-note')!
+    expect(note.textContent).toContain('heuristic gauges, not universal benchmark results')
+    expect(table.getAttribute('aria-describedby')).toBe(note.id)
+    expect(table.querySelectorAll('thead th')).toHaveLength(9)
+    const rows = Array.from(table.querySelectorAll('tbody tr'))
+    expect(rows.map(row => row.firstElementChild?.textContent)).toEqual(
+      Array.from({ length: 12 }, (_, i) => String(i + 1)),
+    )
+    expect(rows[0].querySelector('th')?.textContent).toBe('Exact keyword search')
+    expect(rows[1].querySelector('th')?.textContent).toBe('TF-IDF')
+    expect(rows[11].querySelector('th')?.textContent).toBe('Human-level social/contextual understanding')
+    expect(panel.querySelectorAll('#content-retrieval-interpretations tbody tr')).toHaveLength(7)
     expect(page.textContent).toContain('The 7/7 result is a sanity benchmark, not broad accuracy.')
     expect(page.querySelector('a[href="https://github.com/DavidBraun777/RAGeATM/blob/master/docs/evaluation_results.md"]')).not.toBeNull()
 
     const system = getSystemById('rageatm')!
-    const indexed = JSON.stringify([projectSearchRecord(system), ...createProjectContent(system).records])
-    expect(indexed).not.toMatch(/\d\s*%|human\s+reason|meaningCaptured|personalContextAbility/)
+    expect(projectSearchRecord(system).body).toContain(note.textContent)
+    expect(createProjectContent(system).records.find(record => record.title === 'Agentic AI with tools')?.granularity).toBe('row')
+    expect((await renderPage('weatherforge')).querySelector('#content-retrieval-ladder')).toBeNull()
   })
 
   test.each(['weatherforge', 'dealerflow', 'vifg-nonprofit-platform'])(

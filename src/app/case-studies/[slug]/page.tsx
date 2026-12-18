@@ -19,10 +19,10 @@ import {
   type ArchitectureStep,
   type FeaturedSystemCaseStudy,
   type ProofSection,
-  type RetrievalComparison,
+  type RetrievalCapabilityLadder,
 } from '@/data/systems'
 import { absoluteUrl, createPageMetadata } from '@/lib/seo'
-import { createProjectContent, projectBlockKey, projectDefaults, projectProofLinkCopy, publishedProofSections, retrievalColumns, retrievalMethodKey, type ProjectContent } from '@/lib/search/project-destinations'
+import { createProjectContent, projectBlockKey, projectDefaults, projectProofLinkCopy, publishedProofSections, retrievalColumns, retrievalLevelKey, type ProjectContent } from '@/lib/search/project-destinations'
 import { destinationAttributes, type ContentDestination } from '@/lib/search/destinations'
 
 interface Props {
@@ -284,8 +284,8 @@ function StandardCaseStudyContent({ system, content }: Readonly<{
 
       <ScopeAndFurtherWork system={system} content={content} />
 
-      {system.retrievalComparison ? (
-        <RetrievalComparisonSection comparison={system.retrievalComparison} content={content} />
+      {system.retrievalCapabilityLadder ? (
+        <RetrievalCapabilityLadderSection ladder={system.retrievalCapabilityLadder} content={content} />
       ) : null}
 
       {system.githubUrl || system.externalUrl ? <ProofLinkSection system={system} content={content} /> : null}
@@ -315,20 +315,43 @@ function ScopeAndFurtherWork({ system, content }: Readonly<{
   ) : null
 }
 
-function RetrievalComparisonSection({ comparison, content }: Readonly<{
-  comparison: RetrievalComparison
+function RetrievalCapabilityLadderSection({
+  ladder,
+  content,
+}: Readonly<{
+  ladder: RetrievalCapabilityLadder
   content: ProjectContent
 }>) {
   return (
     <section>
-      <DisclosurePanel {...content.attrs('retrieval-ladder')} title={comparison.title} summary={comparison.summary}>
+      <DisclosurePanel {...content.attrs('retrieval-ladder')} title={ladder.title} summary={ladder.summary}>
         <div {...content.attrs('retrieval')} className="space-y-6">
           <p {...content.attrs('retrieval', 'overview')} className="max-w-4xl text-sm leading-7 text-text-secondary">
-            {comparison.intro}
+            {ladder.intro}
           </p>
-          <RetrievalComparisonTable comparison={comparison} content={content} />
+
+          <div className="grid gap-4 lg:grid-cols-2">
+            <p {...content.attrs('retrieval', 'safe-claim')} className="rounded-[1.25rem] border border-border-subtle bg-background-subtle p-4 text-sm leading-7 text-text-secondary">
+              {ladder.safeClaim}
+            </p>
+            <p {...content.attrs('retrieval', 'guardrail')} className="rounded-[1.25rem] border border-border-subtle bg-background-subtle p-4 text-sm leading-7 text-text-secondary">
+              {ladder.guardrail}
+            </p>
+          </div>
+
+          <p {...content.attrs('retrieval', 'heuristic-note')} className="rounded-[1.25rem] border border-border-subtle bg-background-subtle p-4 text-sm leading-7 text-text-secondary">
+            {ladder.heuristicNote}
+          </p>
+
+          <CapabilityLadderTable ladder={ladder} content={content} />
+
+          <div {...content.attrs('retrieval-interpretations')}>
+            <h4 className="text-lg font-semibold text-text-primary">Clean interpretation</h4>
+            <InterpretationTable ladder={ladder} content={content} />
+          </div>
+
           <p {...content.attrs('retrieval', 'future-work')} className="max-w-4xl text-sm leading-7 text-text-secondary">
-            {comparison.futureWork}
+            {ladder.futureWork}
           </p>
         </div>
       </DisclosurePanel>
@@ -336,35 +359,64 @@ function RetrievalComparisonSection({ comparison, content }: Readonly<{
   )
 }
 
-function RetrievalComparisonTable({ comparison, content }: Readonly<{
-  comparison: RetrievalComparison
-  content: ProjectContent
-}>) {
+function CapabilityLadderTable({
+  ladder,
+  content,
+}: Readonly<{ ladder: RetrievalCapabilityLadder; content: ProjectContent }>) {
   return (
     <div {...content.attrs('retrieval-level')} data-content-table className="overflow-x-auto rounded-[1.25rem] border border-border-subtle">
-      <table {...content.attrs('retrieval-interpretation')} className="min-w-[800px] divide-y divide-border-subtle text-left text-sm">
-        <caption {...content.attrs('retrieval-interpretations')} className="bg-background-subtle px-4 py-3 text-left font-medium text-text-primary">
-          {comparison.title}
-        </caption>
+      <table aria-describedby={content.get('retrieval', 'heuristic-note').anchor} className="min-w-[1180px] divide-y divide-border-subtle text-left text-sm">
+        <caption className="sr-only">{ladder.title}</caption>
         <thead className="bg-background-subtle text-xs uppercase tracking-[0.16em] text-text-muted">
           <tr>
             {retrievalColumns.map(column => (
-              <th key={column.key} scope="col" className="px-4 py-3">{column.label}</th>
+              <th key={column.key} scope="col" className={`px-4 py-3 ${column.key === 'level' ? 'text-right' : ''}`}>{column.label}</th>
             ))}
           </tr>
         </thead>
         <tbody className="divide-y divide-border-subtle bg-background-elevated text-text-secondary">
-          {comparison.methods.map(method => (
-            <tr key={retrievalMethodKey(method)}>
+          {ladder.levels.map((level) => (
+            <tr key={retrievalLevelKey(level)}>
               {retrievalColumns.map(column => column.key === 'systemType' ? (
-                <th key={column.key} scope="row" {...content.attrs('retrieval-level', retrievalMethodKey(method))} className="px-4 py-3 font-medium text-text-primary">
-                  {method.systemType}
+                <th key={column.key} scope="row" {...content.attrs('retrieval-level', retrievalLevelKey(level))} className="px-4 py-3 font-medium text-text-primary">
+                  {level.systemType}
                 </th>
               ) : (
-                <td key={column.key} {...content.attrs('retrieval-level', retrievalMethodKey(method), column.key)} className="px-4 py-3">
-                  {method[column.key]}
+                <td key={column.key} {...content.attrs('retrieval-level', retrievalLevelKey(level), column.key)} className={`px-4 py-3 ${column.key === 'level' ? 'text-right font-mono text-xs text-text-primary' : ''}`}>
+                  {level[column.key]}
                 </td>
               ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+function InterpretationTable({
+  ladder,
+  content,
+}: Readonly<{ ladder: RetrievalCapabilityLadder; content: ProjectContent }>) {
+  return (
+    <div {...content.attrs('retrieval-interpretation')} data-content-table className="mt-4 overflow-x-auto rounded-[1.25rem] border border-border-subtle">
+      <table className="min-w-[620px] divide-y divide-border-subtle text-left text-sm">
+        <caption className="sr-only">Clean interpretation of retrieval methods</caption>
+        <thead className="bg-background-subtle text-xs uppercase tracking-[0.16em] text-text-muted">
+          <tr>
+            <th scope="col" className="px-4 py-3">
+              Method
+            </th>
+            <th scope="col" className="px-4 py-3">
+              What it really knows
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-border-subtle bg-background-elevated text-text-secondary">
+          {ladder.interpretations.map((item) => (
+            <tr key={projectBlockKey(item.method, item.meaning)}>
+              <th scope="row" {...content.attrs('retrieval-interpretation', projectBlockKey(item.method, item.meaning))} className="px-4 py-3 font-medium text-text-primary">{item.method}</th>
+              <td {...content.attrs('retrieval-interpretation', projectBlockKey(item.method, item.meaning), 'meaning')} className="px-4 py-3">&quot;{item.meaning}&quot;</td>
             </tr>
           ))}
         </tbody>

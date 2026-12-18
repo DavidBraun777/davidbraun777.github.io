@@ -39,20 +39,34 @@ export interface ArchitectureStep {
   detail: string
 }
 
-export interface RetrievalComparisonMethod {
+export interface RetrievalCapabilityLadderLevel {
   /** Stable semantic key only needed when system-type labels would collide. */
   id?: string
+  level: number
   systemType: string
   compares: string
+  meaningCaptured: string
+  questionUnderQuestionAbility: string
+  personalContextAbility: string
+  realWorldGrounding: string
   bestUseCase: string
   fatalWeakness: string
 }
 
-export interface RetrievalComparison {
+export interface RetrievalCapabilityInterpretation {
+  method: string
+  meaning: string
+}
+
+export interface RetrievalCapabilityLadder {
   title: string
   summary: string
   intro: string
-  methods: RetrievalComparisonMethod[]
+  safeClaim: string
+  guardrail: string
+  levels: RetrievalCapabilityLadderLevel[]
+  heuristicNote: string
+  interpretations: RetrievalCapabilityInterpretation[]
   futureWork: string
 }
 
@@ -78,7 +92,7 @@ export interface SystemCaseStudy {
   realWorldRelevance?: string[]
   limitations?: string[]
   nextImprovements?: string[]
-  retrievalComparison?: RetrievalComparison
+  retrievalCapabilityLadder?: RetrievalCapabilityLadder
   currentState: string
   image?: string
   imageAlt?: string
@@ -411,57 +425,187 @@ export const systemThemes: SystemTheme[] = [
           'Expand the benchmark beyond seven sanity-check questions.',
           'Add richer citation display and evaluation logging before claiming broader quality.',
         ],
-        retrievalComparison: {
-          title: 'Retrieval methods and tradeoffs',
-          summary: 'How the implemented TF-IDF baseline differs from other retrieval options.',
+        retrievalCapabilityLadder: {
+          title: 'Future Work: Retrieval Capability Ladder',
+          summary:
+            'A staged view of how RAGeATM could grow from simple lexical retrieval into a more measurable, semantic, context-aware, and eventually multimodal research-assistant harness.',
           intro:
-            'RAGeATM implements TF-IDF with cosine similarity and a refusal threshold. The other methods below are comparison options, not implemented features or a universal ranking. Their usefulness depends on the corpus, query types, evaluation set, and operating constraints.',
-          methods: [
+            'RAGeATM is currently best understood as a small but useful RAG prototype: enough to demonstrate retrieval, grounding, and evaluation discipline, but not yet a production research platform. The next work is not simply to make it bigger. The stronger path is to make retrieval more measurable, reproducible, semantic, and context-aware while avoiding overclaims about what current AI systems truly understand.',
+          safeClaim:
+            'TF-IDF and BM25 retrieve based primarily on lexical overlap, while embedding-based and LLM-assisted retrieval can better capture semantic similarity, paraphrase, and conceptual relevance. This makes them more capable of retrieving documents related to the user’s underlying intent, although they should not be described as fully understanding the ‘question beneath the question’ in a human sense.',
+          guardrail:
+            'LLMs can approximate deeper intent by modeling semantic context, conversational history, and inferred goals, but this remains probabilistic pattern-based reasoning rather than true human understanding.',
+          levels: [
             {
+              level: 1,
               systemType: 'Exact keyword search',
-              compares: 'Literal words or phrases in a query and document.',
-              bestUseCase: 'Finding an exact identifier, name, or known phrase.',
-              fatalWeakness: 'Misses relevant passages that use different wording.',
+              compares: 'Literal word/string overlap',
+              meaningCaptured: '5%',
+              questionUnderQuestionAbility: '0%',
+              personalContextAbility: '0%',
+              realWorldGrounding: '0%',
+              bestUseCase: 'Finding exact names, IDs, phrases, codes',
+              fatalWeakness: 'Misses anything phrased differently',
             },
             {
+              level: 2,
               systemType: 'TF-IDF',
-              compares: 'Weighted term overlap using cosine similarity; implemented in this prototype.',
-              bestUseCase: 'A small, inspectable lexical baseline when queries and documents share vocabulary.',
-              fatalWeakness: 'Word overlap can miss paraphrases or retrieve passages with the right terms but the wrong meaning.',
+              compares: 'Weighted term overlap',
+              meaningCaptured: '10-20%',
+              questionUnderQuestionAbility: '0-5%',
+              personalContextAbility: '0%',
+              realWorldGrounding: '0%',
+              bestUseCase: 'Simple document retrieval where vocabulary matches',
+              fatalWeakness: 'No real semantics; treats text as bag-of-words',
             },
             {
+              level: 3,
               systemType: 'BM25',
-              compares: 'Improved keyword relevance with term-frequency saturation and document-length normalization.',
-              bestUseCase: 'A lexical baseline to compare against TF-IDF on the same documents and queries.',
-              fatalWeakness: 'Lexical matching remains weak for synonyms and paraphrases without matching terms.',
+              compares: 'Improved keyword relevance with saturation/length normalization',
+              meaningCaptured: '20-35%',
+              questionUnderQuestionAbility: '5%',
+              personalContextAbility: '0%',
+              realWorldGrounding: '0%',
+              bestUseCase: 'Strong classic search baseline',
+              fatalWeakness: 'Still mostly lexical; synonyms and paraphrases are weak',
             },
             {
+              level: 4,
               systemType: 'Static embeddings',
-              compares: 'Fixed word vectors combined into a representation of a query or passage.',
-              bestUseCase: 'Exploring similarity beyond literal word overlap with a simple vector representation.',
-              fatalWeakness: 'A fixed vector for a word does not adapt to its meaning in each sentence.',
+              compares: 'Word/document vectors learned from language patterns',
+              meaningCaptured: '35-50%',
+              questionUnderQuestionAbility: '10-20%',
+              personalContextAbility: '0-5%',
+              realWorldGrounding: '0%',
+              bestUseCase: 'Finding semantically related text',
+              fatalWeakness: 'Limited context sensitivity',
             },
             {
+              level: 5,
               systemType: 'Modern embedding models',
-              compares: 'Learned query and passage vectors compared by similarity.',
-              bestUseCase: 'Testing semantic retrieval for varied wording and paraphrases.',
-              fatalWeakness: 'Similar passages can still be irrelevant; model choice, language coverage, and corpus fit matter.',
+              compares: 'Query/document meaning vectors',
+              meaningCaptured: '55-75%',
+              questionUnderQuestionAbility: '25-45%',
+              personalContextAbility: '5-15%',
+              realWorldGrounding: '0-5%',
+              bestUseCase: 'RAG retrieval, semantic search, paraphrase matching',
+              fatalWeakness: 'Can retrieve conceptually similar but wrong context',
             },
             {
+              level: 6,
               systemType: 'Hybrid search',
-              compares: 'Lexical and embedding retrieval combined into one candidate set or ranking.',
-              bestUseCase: 'Corpora where both exact terminology and varied wording matter.',
-              fatalWeakness: 'Fusion choices need evaluation and add indexing and operational complexity.',
+              compares: 'BM25 + embeddings',
+              meaningCaptured: '65-85%',
+              questionUnderQuestionAbility: '30-50%',
+              personalContextAbility: '5-15%',
+              realWorldGrounding: '0-5%',
+              bestUseCase: 'Serious RAG systems',
+              fatalWeakness: 'More complex; requires tuning and evaluation',
             },
             {
+              level: 7,
               systemType: 'Reranked retrieval',
-              compares: 'A second model scores query–passage relevance within an initial candidate set.',
-              bestUseCase: 'Testing whether a smaller set of more relevant passages improves downstream answers.',
-              fatalWeakness: 'Adds latency and cost, and cannot recover relevant passages missing from the candidate set.',
+              compares: 'Initial retrieval + LLM/cross-encoder relevance judgment',
+              meaningCaptured: '75-90%',
+              questionUnderQuestionAbility: '40-60%',
+              personalContextAbility: '10-20%',
+              realWorldGrounding: '0-5%',
+              bestUseCase: 'High-quality RAG retrieval',
+              fatalWeakness: 'Slower/costlier; still depends on retrieved candidates',
+            },
+            {
+              level: 8,
+              systemType: 'LLM reading retrieved context',
+              compares: 'Retrieved docs + generated reasoning',
+              meaningCaptured: '80-95% for answer synthesis',
+              questionUnderQuestionAbility: '50-70%',
+              personalContextAbility: '15-35%',
+              realWorldGrounding: '0-10%',
+              bestUseCase: 'Answering from documents with explanation',
+              fatalWeakness: 'Can hallucinate, overgeneralize, or sound more certain than it is',
+            },
+            {
+              level: 9,
+              systemType: 'LLM with memory/user profile',
+              compares: 'Query + history + user goals + documents',
+              meaningCaptured: '80-95%',
+              questionUnderQuestionAbility: '65-80%',
+              personalContextAbility: '50-75%',
+              realWorldGrounding: '5-15%',
+              bestUseCase: 'Personalized assistants, tutoring, coaching, project guidance',
+              fatalWeakness: 'Risk of assuming too much about the user',
+            },
+            {
+              level: 10,
+              systemType: 'Agentic AI with tools',
+              compares: 'Text + memory + documents + actions + external systems',
+              meaningCaptured: '85-95%',
+              questionUnderQuestionAbility: '70-85%',
+              personalContextAbility: '60-80%',
+              realWorldGrounding: '20-45%',
+              bestUseCase: 'Research assistants, workflow automation, coding agents',
+              fatalWeakness: 'Tool errors, bad planning, weak verification',
+            },
+            {
+              level: 11,
+              systemType: 'Multimodal grounded AI',
+              compares: 'Text + vision + audio + environment + actions',
+              meaningCaptured: '85-98%',
+              questionUnderQuestionAbility: '75-90%',
+              personalContextAbility: '70-85%',
+              realWorldGrounding: '50-75%',
+              bestUseCase: 'Real-world assistance, robotics, field analysis',
+              fatalWeakness: 'Still not human lived experience',
+            },
+            {
+              level: 12,
+              systemType: 'Human-level social/contextual understanding',
+              compares: 'Language + memory + embodiment + relationships + lived experience',
+              meaningCaptured: '95-100%',
+              questionUnderQuestionAbility: '90-100%',
+              personalContextAbility: '90-100%',
+              realWorldGrounding: '90-100%',
+              bestUseCase: 'Real relational discernment',
+              fatalWeakness: 'Current AI does not truly have this',
+            },
+          ],
+          heuristicNote:
+            'These percentages are heuristic gauges, not universal benchmark results. They are meant to communicate increasing capability scope, not claim exact measured performance.',
+          interpretations: [
+            {
+              method: 'TF-IDF',
+              meaning: 'These documents share important words with the query.',
+            },
+            {
+              method: 'BM25',
+              meaning: 'These documents share important words in a more search-optimized way.',
+            },
+            {
+              method: 'Embeddings',
+              meaning: 'These documents are conceptually close to the query.',
+            },
+            {
+              method: 'Hybrid retrieval',
+              meaning: 'These documents match both the words and the meaning.',
+            },
+            {
+              method: 'Reranking',
+              meaning:
+                'Of the retrieved documents, these are probably most relevant to the user’s actual question.',
+            },
+            {
+              method: 'LLM + memory',
+              meaning:
+                'Given this user’s history, goals, and wording, this may be what they are really asking.',
+            },
+            {
+              method: 'Grounded AI',
+              meaning:
+                'Given the person’s behavior, environment, constraints, and history, this is probably the deeper issue.',
             },
           ],
           futureWork:
-            'A useful next evaluation would compare TF-IDF, BM25, and an embedding retriever on the same documented queries, including paraphrases, ambiguous requests, and unsupported questions. Report retrieval relevance, refusal errors, latency, and run conditions before drawing broader conclusions.',
+            'The practical future work for RAGeATM is to climb this ladder carefully: first by improving reproducibility and evaluation, then by comparing lexical, embedding, hybrid, and reranked retrieval, then by testing whether memory, user goals, and multimodal inputs actually improve retrieval quality without creating unjustified confidence.',
         },
         currentState: 'Local RAG prototype',
         githubUrl: 'https://github.com/DavidBraun777/RAGeATM',
