@@ -27,6 +27,7 @@
     "@radix-ui/react-tooltip": "^1.4.1",
     "@upstash/ratelimit": "^2.2.0",
     "@upstash/redis": "^1.40.0",
+    "@vercel/firewall": "2.0.2",
     "clsx": "^2.1.1",
     "framer-motion": "^14.9.0",
     "gray-matter": "^4.0.3",

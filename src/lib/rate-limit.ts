@@ -1,4 +1,5 @@
 import { isIP } from 'node:net'
+import { checkRateLimit as checkFirewallLimit } from '@vercel/firewall'
 
 // ---------------------------------------------------------------------------
 // In-memory rate limiter (development/test fallback only)
@@ -134,7 +135,26 @@ let upstashLimiter: DistributedLimiter | null = null
 let upstashInitialization: Promise<DistributedLimiter> | null = null
 let upstashDisabledUntil = 0
 const UPSTASH_COOLDOWN_MS = 60_000
-const UPSTASH_TIMEOUT_MS = 2_000
+const RATE_LIMIT_TIMEOUT_MS = 2_000
+
+async function checkVercelContactLimit(ip: string): Promise<RateLimitResult> {
+  try {
+    const { rateLimited, error } = await checkFirewallLimit('dbraun-contact', {
+      // The SDK uses Host to build its URL and mirrors supplied headers.
+      // Pin the production origin and keep visitor headers out of the call.
+      headers: { host: 'www.dbraun.io' },
+      rateLimitKey: ip,
+      timeout: RATE_LIMIT_TIMEOUT_MS,
+    })
+    // A missing rule returns rateLimited=false with an error.
+    if (error || typeof rateLimited !== 'boolean') throw new RateLimitUnavailableError()
+    return rateLimited
+      ? { limited: true, retryAfter: RATE_LIMIT_WINDOW_MS / 1000 }
+      : { limited: false }
+  } catch {
+    throw new RateLimitUnavailableError()
+  }
+}
 
 function markUpstashUnavailable(): void {
   if (Date.now() >= upstashDisabledUntil) {
@@ -151,7 +171,7 @@ async function withDeadline<T>(operation: Promise<T>): Promise<T> {
     return await Promise.race([
       operation,
       new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new RateLimitUnavailableError()), UPSTASH_TIMEOUT_MS)
+        timer = setTimeout(() => reject(new RateLimitUnavailableError()), RATE_LIMIT_TIMEOUT_MS)
       }),
     ])
   } finally {
@@ -186,7 +206,7 @@ async function getUpstashLimiter(): Promise<DistributedLimiter> {
         url,
         token,
         retry: false,
-        signal: () => AbortSignal.timeout(UPSTASH_TIMEOUT_MS),
+        signal: () => AbortSignal.timeout(RATE_LIMIT_TIMEOUT_MS),
       }),
       limiter: Ratelimit.slidingWindow(RATE_LIMIT_MAX, '60 s'),
       prefix: 'portfolio:contact',
@@ -212,12 +232,15 @@ async function getUpstashLimiter(): Promise<DistributedLimiter> {
 /**
  * Check rate limit for a client IP.
  *
- * Production requires UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN.
- * Failed checks throw instead of allowing email submissions without distributed
- * protection. A one-minute cooldown bounds outage retries, then initialization
- * is retried. Only development/testing may use the in-memory fallback.
+ * Only Vercel production uses the live contact rule. Other production builds
+ * require Upstash. Only development/testing may use the in-memory fallback.
  */
 export async function checkRateLimit(ip: string): Promise<RateLimitResult> {
+  if (process.env.NODE_ENV === 'production' &&
+      process.env.VERCEL === '1' && process.env.VERCEL_ENV === 'production') {
+    return checkVercelContactLimit(ip)
+  }
+
   try {
     const limiter = await getUpstashLimiter()
     try {
