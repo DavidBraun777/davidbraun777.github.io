@@ -1,8 +1,8 @@
 # RAGeATM repository follow-up
 
-The portfolio now uses a qualitative comparison of retrieval methods. The older
-12-level capability ladder and percentages were unsupported and are retired.
-Do not copy them into a project README or treat them as evaluation results.
+The RAGeATM case study uses a 12-level retrieval capability ladder to illustrate
+future work. Its percentages are heuristic estimates. Keep them separate from the
+prototype's recorded evaluation results and out of the project README.
 
 If separately updating the public RAGeATM repository:
 

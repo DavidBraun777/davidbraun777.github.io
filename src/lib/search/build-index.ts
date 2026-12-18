@@ -17,11 +17,15 @@ import type { SearchIndex, SearchRecord } from './types'
 
 const text = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim()
 
-function retrievalSearchText(comparison: FeaturedSystemCaseStudy['retrievalComparison']): string[] {
-  if (!comparison) return []
+function retrievalSearchText(ladder: FeaturedSystemCaseStudy['retrievalCapabilityLadder']): string[] {
+  if (!ladder) return []
   return [
-    comparison.title, comparison.summary, comparison.intro, comparison.futureWork,
-    ...comparison.methods.map(method => text(method.systemType, method.compares, method.bestUseCase, method.fatalWeakness)),
+    ladder.title, ladder.summary, ladder.intro, ladder.safeClaim, ladder.guardrail,
+    ladder.heuristicNote, ladder.futureWork,
+    ...ladder.interpretations.map(item => text(item.method, item.meaning)),
+    ...ladder.levels.map(level => text(level.systemType, level.compares, level.meaningCaptured,
+      level.questionUnderQuestionAbility, level.personalContextAbility, level.realWorldGrounding,
+      level.bestUseCase, level.fatalWeakness)),
   ]
 }
 
@@ -32,7 +36,7 @@ function certificationDescription(item: (typeof certifications)[number]): string
 
 /** Explicit public fields only, including the limits rendered on the detail page. */
 export function projectSearchRecord(system: FeaturedSystemCaseStudy): SearchRecord {
-  const comparison = system.retrievalComparison
+  const ladder = system.retrievalCapabilityLadder
   const proof = publishedProofSections(system)
   const story = system.story
   return {
@@ -58,7 +62,7 @@ export function projectSearchRecord(system: FeaturedSystemCaseStudy): SearchReco
       ...(system.dataSources ?? []), ...(system.dashboardViews ?? []),
       ...(system.realWorldRelevance ?? []), ...(system.limitations ?? []), ...(system.nextImprovements ?? []),
       ...proof.map(section => text(section.summary, ...section.items, ...(section.links ?? []).map(link => link.label))),
-      ...retrievalSearchText(comparison),
+      ...retrievalSearchText(ladder),
     ),
   }
 }
