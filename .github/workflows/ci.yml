@@ -107,7 +107,7 @@ jobs:
           grep -q '^SF:scripts/check-bundle-size.mjs$' coverage/lcov.info
 
       - name: SonarQube Cloud Scan
-        uses: SonarSource/sonarqube-scan-action@4d1dc0c91ee400dcf8a6dddf2f705ac36542e304 # v8.4.0
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
         with:
           skipSignatureVerification: false
         env:
