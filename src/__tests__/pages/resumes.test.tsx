@@ -18,6 +18,7 @@ import reviewedResumes from '../fixtures/reviewed-resumes.json'
 
 const industryPath = '/resumes/David-J-Braun-Resume-Software-Platform-2026.pdf'
 const researchPath = '/resumes/David-J-Braun-CV-AI-Research-2026.pdf'
+const posterPath = '/posters/Braun-Engebretson-Zyzzogeton-2017.pdf'
 const emicPath = '/papers/Engebretson-et-al-2018-EMIC.pdf'
 
 function render(component: ReactNode) {
@@ -49,13 +50,20 @@ describe('résumé and CV directory', () => {
     expect(researchCv.requestHref).toBe('/contact?type=research')
   })
 
-  test('publishes only the reviewed résumé, CV and EMIC article without drafts or sources', () => {
+  test('publishes only the reviewed résumé, CV, EMIC article and Zyzzogeton poster without drafts or sources', () => {
     const reviewedPaths = reviewedResumes.documents.map(({ href }) => href)
     expect(resumeDocuments.map(({ href }) => href)).toEqual(reviewedPaths)
     const publicFiles = readdirSync(resolve(process.cwd(), 'public'), { recursive: true, encoding: 'utf8' })
       .map((path) => `/${path.replace(/\\/g, '/')}`)
-    expect(publicFiles.filter((path) => /\.pdf$/i.test(path)).sort()).toEqual([...reviewedPaths, emicPath].sort())
-    expect(publicFiles.filter((path) => /\.(?:docx?|odt|tex)$|staging|manuscript/i.test(path))).toEqual([])
+    expect(publicFiles.filter((path) => /\.pdf$/i.test(path)).sort()).toEqual([...reviewedPaths, emicPath, posterPath].sort())
+    expect(publicFiles.filter((path) => /\.(?:docx?|pptx?|odt|tex)$|staging|manuscript/i.test(path))).toEqual([])
+  })
+
+  test('keeps the reviewed single-page Zyzzogeton poster intact', () => {
+    const bytes = readFileSync(resolve(process.cwd(), 'public', posterPath.slice(1)))
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(
+      '1f3ffca2007d5e7a602bf9f33b4be48fe583779d579e3351595edd740904bc27'
+    )
   })
 
   test('matches the published EMIC PDF to the checksum in the NOAA repository', () => {

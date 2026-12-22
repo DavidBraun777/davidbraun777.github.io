@@ -50,27 +50,20 @@ export default function ZyzzogetonPage() {
         All research
       </Link>
 
-      <div className="mt-6 grid items-center gap-6 rounded-[2rem] border border-border-subtle bg-background-elevated p-5 shadow-sm sm:p-8 lg:grid-cols-[1fr_1.24fr] lg:gap-10">
-        <div>
+      <div className="mt-6 grid items-center gap-6 rounded-[2rem] border border-border-subtle bg-background-elevated p-5 shadow-sm sm:p-8 lg:grid-cols-[1fr_1.24fr] lg:gap-x-10 lg:gap-y-5">
+        <div className="lg:self-end">
           <p className="font-mono text-xs uppercase leading-5 tracking-[0.16em] text-link-primary">
-            {poster.event} · {poster.date}
+            {poster.event} · <span className="whitespace-nowrap">{poster.date}</span>
           </p>
-          <h1 className="mt-4 text-balance text-3xl font-semibold leading-tight tracking-tight text-text-primary sm:text-4xl xl:text-[2.65rem]">
+          <h1 className="mt-4 text-balance hyphens-none text-3xl font-semibold leading-tight tracking-tight text-text-primary sm:text-4xl xl:text-[2.65rem]">
             {poster.title}
           </h1>
-          <p className="mt-5 font-medium text-text-primary">
+          <p className="mt-5 text-pretty font-medium text-text-primary">
             {poster.presenter} and Mark Engebretson, PhD
           </p>
           <p className="mt-1 text-sm leading-6 text-text-secondary">{poster.location}</p>
-          <p className="mt-5 leading-7 text-text-secondary">
-            How can we tell when waves in space send particles toward Earth? As an
-            undergraduate at Augsburg, I cataloged satellite observations with Professor
-            Mark Engebretson. I presented this poster to show how we could spot
-            electromagnetic ion cyclotron (EMIC) waves and trace their effects on charged
-            particles.
-          </p>
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <a
             href={poster.pdf}
             target="_blank"
@@ -104,6 +97,13 @@ export default function ZyzzogetonPage() {
             <span className="text-sm text-text-secondary">PDF · 1 page · 1.2 MB</span>
           </div>
         </div>
+        <p className="leading-7 text-text-secondary lg:col-start-1 lg:row-start-2 lg:self-start">
+          How can we tell when waves in space send particles toward Earth? As an
+          undergraduate at Augsburg, I worked with Professor Mark Engebretson
+          to catalog satellite observations. I presented this poster to show how we could spot
+          electromagnetic ion cyclotron (EMIC) waves and trace their effects on charged
+          particles.
+        </p>
       </div>
 
       <section aria-labelledby="observations" className="mt-12">
