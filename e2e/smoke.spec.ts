@@ -162,7 +162,7 @@ test.describe('Smoke tests', () => {
       page.getByRole('heading', { name: /^peer-reviewed journal article$/i })
     ).toBeVisible()
     await expect(page.getByRole('heading', { name: /^book chapters$/i })).toHaveCount(0)
-    await expect(page.getByRole('heading', { name: /^conference abstracts$/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /^conference posters$/i })).toBeVisible()
     await expect(
       page.getByText(/it is not presented as full machine translation/i).first()
     ).toBeVisible()

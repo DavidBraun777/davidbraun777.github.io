@@ -230,14 +230,17 @@ export const experiences: Experience[] = [
     endDate: 'Summer 2017',
     separateTerms: true,
     description:
-      'Worked full-time with Professor Mark Engebretson to study electromagnetic ion cyclotron (EMIC) waves using satellite and ground-based magnetometer data.',
+      'Worked full-time with Professor Mark Engebretson to study electromagnetic ion cyclotron (EMIC) waves and magnetic impulse events using satellite and ground-based magnetometer data.',
     highlights: [
-      'Processed satellite and ground-based observations in IDL and Python',
-      'Generated FFT plots and spectrograms and reviewed them for candidate wave events',
+      'Adapted IDL code to convert magnetometer records and cataloged magnetic impulse events',
+      'Used IDL and Python to generate FFT plots and spectrograms and reviewed them for candidate wave events',
       'Helped identify precipitating proton events in POES satellite data, a contribution acknowledged by Summers et al. in 2017',
-      'Contributed to two 2017 AGU Fall Meeting abstracts and coauthored a 2018 article in the Journal of Geophysical Research: Space Physics',
+      'Coauthored three conference posters in 2017 (one at the GEM Workshop and two at the AGU Fall Meeting) and a 2018 article in the Journal of Geophysical Research: Space Physics',
     ],
-    projectLinks: [{ label: 'View the 2017 acknowledgment', href: '/research#research-proton-spectra' }],
+    projectLinks: [
+      { label: 'View the 2017 posters', href: '/research#conference-posters' },
+      { label: 'View the 2017 acknowledgment', href: '/research#research-proton-spectra' },
+    ],
     technologies: ['IDL', 'Python', 'FFT', 'Magnetometer Data', 'Space Weather'],
   },
 ]
