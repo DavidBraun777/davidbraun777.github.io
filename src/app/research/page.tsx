@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Download } from 'lucide-react'
 import { PageIntro } from '@/components/site/page-intro'
@@ -115,6 +116,13 @@ export default function ResearchPage() {
               electron flux behavior. Work with large-scale scientific data led through
               systems engineering to current AI and information-retrieval research.
             </p>
+            <Link
+              href={studentPresentation.path}
+              className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-link-primary hover:text-link-primary-hover"
+            >
+              Explore my 2017 plasma wave poster
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
           </article>
         </section>
 
@@ -301,20 +309,52 @@ export default function ResearchPage() {
           className="scroll-mt-28"
         >
           <SectionHeader align="left" title="Undergraduate Research Presentation" />
-          <article className="rounded-[1.75rem] border border-border-subtle bg-background-elevated p-6 shadow-sm">
-            <Badge variant="outline">Student poster</Badge>
-            <h3 className="mt-4 text-xl font-semibold tracking-tight text-text-primary">
-              {studentPresentation.title}
-            </h3>
-            <p className="mt-3 text-sm font-medium text-text-primary">
-              {studentPresentation.presenter} (presenter) · {studentPresentation.mentor} (faculty mentor)
-            </p>
-            <p className="mt-2 text-sm leading-7 text-text-secondary">
-              {studentPresentation.event} · {studentPresentation.location} · {studentPresentation.date}
-            </p>
-            <p className="mt-4 text-sm leading-7 text-text-secondary">
-              {studentPresentation.summary}
-            </p>
+          <article className="grid items-center gap-6 rounded-[1.75rem] border border-border-subtle bg-background-elevated p-5 shadow-sm sm:p-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-9">
+            <Link
+              href={studentPresentation.path}
+              className="block overflow-hidden rounded-xl border border-border-subtle shadow-sm hover:border-link-primary"
+            >
+              <Image
+                src={studentPresentation.preview}
+                width={1536}
+                height={1152}
+                sizes="(min-width: 1280px) 488px, (min-width: 1024px) 40vw, 92vw"
+                alt="Explore the 2017 Zyzzogeton poster and its satellite plots"
+                className="h-auto w-full"
+              />
+            </Link>
+            <div>
+              <Badge variant="outline">Student poster</Badge>
+              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-text-primary">
+                {studentPresentation.title}
+              </h3>
+              <p className="mt-3 text-sm font-medium text-text-primary">
+                {studentPresentation.presenter} (presenter) · {studentPresentation.mentor} (faculty mentor)
+              </p>
+              <p className="mt-2 text-sm leading-6 text-text-secondary">
+                {studentPresentation.event} · {studentPresentation.location} · {studentPresentation.date}
+              </p>
+              <p className="mt-4 text-sm leading-7 text-text-secondary">
+                {studentPresentation.summary}
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Link
+                  href={studentPresentation.path}
+                  className="inline-flex items-center gap-2 rounded-full bg-primary-700 px-5 py-3 text-sm font-medium text-white hover:bg-primary-800"
+                >
+                  Explore the poster
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </Link>
+                <a
+                  href={studentPresentation.pdf}
+                  download
+                  className="inline-flex items-center gap-2 py-2 text-sm font-medium text-link-primary hover:text-link-primary-hover"
+                >
+                  <Download aria-hidden="true" className="h-4 w-4" />
+                  Download poster (PDF)
+                </a>
+              </div>
+            </div>
           </article>
         </section>
 

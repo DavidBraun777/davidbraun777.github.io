@@ -165,6 +165,9 @@ export const conferencePosters: ConferencePoster[] = [
 
 export const studentPresentation = {
   id: 'zyzzogeton-2017',
+  path: '/research/zyzzogeton-2017',
+  pdf: '/posters/Braun-Engebretson-Zyzzogeton-2017.pdf',
+  preview: '/posters/zyzzogeton-2017/poster.webp',
   title: 'The Study of Long-Period Plasma Waves in Earth’s Space Environment',
   presenter: 'David Braun',
   mentor: 'Professor Mark Engebretson',
