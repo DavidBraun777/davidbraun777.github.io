@@ -100,10 +100,12 @@ export default function ResearchPage() {
               Magnetospheric physics and space weather
             </h3>
             <p className="mt-4 text-sm leading-7 text-text-secondary">
-              At Augsburg University, I contributed to research on electromagnetic ion
-              cyclotron (EMIC) waves and magnetospheric dynamics using observations from
-              multiple spacecraft and ground-based instruments. The resulting collaborative
-              2018 Journal of Geophysical Research: Space Physics study combined EMIC-wave
+              I worked full-time in the summers of 2016 and 2017 as an undergraduate
+              research assistant in space physics at Augsburg University. With Professor
+              Mark Engebretson, I analyzed satellite and ground-based magnetometer data
+              for electromagnetic ion cyclotron (EMIC) waves. I contributed to two 2017
+              AGU Fall Meeting abstracts and coauthored a 2018 article in the Journal of
+              Geophysical Research: Space Physics. Our study combined EMIC-wave
               observations with radiation-belt measurements from REPT and MagEIS aboard
               NASA&apos;s Van Allen Probes to examine relativistic and ultrarelativistic
               electron flux behavior. Work with large-scale scientific data led through

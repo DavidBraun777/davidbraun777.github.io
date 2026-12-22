@@ -39,6 +39,17 @@ describe('north-star page content', () => {
     expect(markup).toContain('Read the full career through-line')
   })
 
+  test('shows two full-time summer terms for the Augsburg research appointment', () => {
+    const experience = renderToStaticMarkup(<ExperiencePage />)
+    const research = renderToStaticMarkup(<ResearchPage />)
+
+    expect(experience).toContain('Undergraduate Research Assistant in Space Physics')
+    expect(experience).toContain('Summer 2016 and Summer 2017')
+    expect(experience).toContain('Department of Physics')
+    expect(experience).toContain('Worked full-time with Professor Mark Engebretson')
+    expect(research).toContain('full-time in the summers of 2016 and 2017')
+  })
+
   test('preserves all five career chapters on the deeper route', () => {
     const markup = renderToStaticMarkup(<CareerStoryPage />)
 

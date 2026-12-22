@@ -372,6 +372,10 @@ function ProjectLinks({ links }: { links: Experience['projectLinks'] }) {
 }
 
 function formatExperiencePeriod(experience: Experience) {
+  if (experience.separateTerms) {
+    return `${experience.startDate} and ${experience.endDate}`
+  }
+
   if (experience.startDate === 'Ongoing' && experience.endDate === null) {
     return 'Current role'
   }

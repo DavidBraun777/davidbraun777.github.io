@@ -7,6 +7,7 @@ export interface Experience {
   location: string
   startDate: string
   endDate: string | null
+  separateTerms?: boolean
   description: string
   highlights: string[]
   technologies?: string[]
@@ -222,17 +223,18 @@ export const experiences: Experience[] = [
     id: 'space-physics',
     company: 'Augsburg University',
     companyUrl: 'https://www.augsburg.edu/',
-    role: 'Data Analyst (Space Physics Internship)',
+    role: 'Undergraduate Research Assistant in Space Physics',
+    department: 'Department of Physics',
     location: 'Minneapolis, MN',
-    startDate: 'May 2016',
-    endDate: 'August 2017',
+    startDate: 'Summer 2016',
+    endDate: 'Summer 2017',
+    separateTerms: true,
     description:
-      'Analyzed satellite and ground-based magnetometer data for magnetospheric-physics research, contributing to studies of EMIC wave events and space weather.',
+      'Worked full-time with Professor Mark Engebretson to study electromagnetic ion cyclotron (EMIC) waves using satellite and ground-based magnetometer data.',
     highlights: [
-      'Used IDL and Python to ingest, transform, and analyze scientific data from satellite and ground-based magnetometer observations',
-      'Generated line plots and FFT-based spectral visualizations and spectrograms for large scientific datasets',
-      'Manually reviewed large volumes of resulting visualizations to identify candidate and anomalous events for research-team analysis',
-      'Contributed analysis used in conference research and the 2018 peer-reviewed JGR: Space Physics paper',
+      'Processed satellite and ground-based observations in IDL and Python',
+      'Generated FFT plots and spectrograms and reviewed them for candidate wave events',
+      'Contributed to two 2017 AGU Fall Meeting abstracts and coauthored a 2018 article in the Journal of Geophysical Research: Space Physics',
     ],
     technologies: ['IDL', 'Python', 'FFT', 'Magnetometer Data', 'Space Weather'],
   },

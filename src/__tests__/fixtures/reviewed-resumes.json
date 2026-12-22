@@ -1,16 +1,16 @@
 {
-  "reviewedOn": "2026-12-08",
-  "review": "User requested the public replacements. Strict pypdf parsing verified exactly two pages per PDF; extracted text and all rendered pages were reviewed. The research CV is byte-identical to the approved application CV.",
+  "reviewedOn": "2026-12-21",
+  "review": "Updated the Augsburg appointment to reflect full-time undergraduate space physics research during the summers of 2016 and 2017. Verified strict two-page parsing, text, existing links and rendered pages for both public PDFs.",
   "documents": [
     {
       "href": "/resumes/David-J-Braun-Resume-Software-Platform-2026.pdf",
       "pages": 2,
-      "sha256": "08cfe6f14beced9cef40c6a4bb0289aee854cbfb7e408218ac72709604a353bd"
+      "sha256": "38cc08145f373575c0a3c89934d1bdc6ff8c9cacc4eab2cf0c895d1c96bc380f"
     },
     {
       "href": "/resumes/David-J-Braun-CV-AI-Research-2026.pdf",
       "pages": 2,
-      "sha256": "e96672925ce6f276508ac33d7d44d5132d6f5a70d37c3edfa0d8a6323d42b39a"
+      "sha256": "05fb03ae16e0ad3da7f0f7b4ed8e686e872c71e17d26a26f7a19601d1c61ac8e"
     }
   ]
 }
