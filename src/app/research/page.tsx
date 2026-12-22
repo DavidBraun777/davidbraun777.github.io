@@ -14,6 +14,7 @@ import {
   researchAcknowledgment,
   researchAreas,
   researchProfileLinks,
+  studentPresentation,
 } from '@/data/research'
 import { researchCv } from '@/data/resumes'
 import { createPageMetadata } from '@/lib/seo'
@@ -276,6 +277,29 @@ export default function ResearchPage() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section
+          id={`research-${studentPresentation.id}`}
+          tabIndex={-1}
+          className="scroll-mt-28"
+        >
+          <SectionHeader align="left" title="Undergraduate Research Presentation" />
+          <article className="rounded-[1.75rem] border border-border-subtle bg-background-elevated p-6 shadow-sm">
+            <Badge variant="outline">Student poster</Badge>
+            <h3 className="mt-4 text-xl font-semibold tracking-tight text-text-primary">
+              {studentPresentation.title}
+            </h3>
+            <p className="mt-3 text-sm font-medium text-text-primary">
+              {studentPresentation.presenter} (presenter) · {studentPresentation.mentor} (faculty mentor)
+            </p>
+            <p className="mt-2 text-sm leading-7 text-text-secondary">
+              {studentPresentation.event} · {studentPresentation.location} · {studentPresentation.date}
+            </p>
+            <p className="mt-4 text-sm leading-7 text-text-secondary">
+              {studentPresentation.summary}
+            </p>
+          </article>
         </section>
 
         <section

@@ -3,7 +3,7 @@ import { architectureSkillLayers, careerStoryStages } from '@/data/career-story'
 import { certifications, education } from '@/data/education'
 import { experiences } from '@/data/experience'
 import { servicesOffered } from '@/data/profile'
-import { acceptedConferencePapers, conferencePosters, peerReviewedPublications, professionalAffiliations, researchAcknowledgment, researchAreas, researchProfileLinks } from '@/data/research'
+import { acceptedConferencePapers, conferencePosters, peerReviewedPublications, professionalAffiliations, researchAcknowledgment, researchAreas, researchProfileLinks, studentPresentation } from '@/data/research'
 import { resumeDocuments } from '@/data/resumes'
 import { engagementOffers } from '@/data/services'
 import { allSystems, type FeaturedSystemCaseStudy } from '@/data/systems'
@@ -104,6 +104,13 @@ function researchRecords(): SearchRecord[] {
       tags: poster.abstractUrl ? ['Conference poster', 'AGU abstract'] : ['Conference poster'],
       headings: [], body: poster.contributors,
     })),
+    {
+      id: `research-${studentPresentation.id}`, title: studentPresentation.title,
+      href: `/research#research-${studentPresentation.id}`, type: 'Research',
+      description: `${studentPresentation.event} · ${studentPresentation.location} · ${studentPresentation.date}`,
+      tags: ['Student poster'], headings: ['Undergraduate Research Presentation'],
+      body: `${studentPresentation.presenter} (presenter) · ${studentPresentation.mentor} (faculty mentor). ${studentPresentation.summary}`,
+    },
     {
       id: `research-${researchAcknowledgment.id}`, title: researchAcknowledgment.title,
       href: `/research#research-${researchAcknowledgment.id}`, type: 'Research',

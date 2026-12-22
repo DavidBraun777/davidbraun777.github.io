@@ -20,7 +20,7 @@ export const staticSearchPages: SearchRecord[] = [
   {
     id: 'page-research', title: 'Research', href: '/research', type: 'Page',
     description: 'Artificial intelligence and systems research by David Braun, including information retrieval for low-resource-language archives and peer-reviewed space-physics work.',
-    tags: [], headings: ['Research Profiles', 'Research context', 'Research Areas', 'Accepted Conference Paper', 'Peer-Reviewed Journal Article', 'Conference Posters', 'Acknowledged Research Contributions', 'Professional Affiliations'], body: proposedDoctoralResearch,
+    tags: [], headings: ['Research Profiles', 'Research context', 'Research Areas', 'Accepted Conference Paper', 'Peer-Reviewed Journal Article', 'Conference Posters', 'Undergraduate Research Presentation', 'Acknowledged Research Contributions', 'Professional Affiliations'], body: proposedDoctoralResearch,
   },
   {
     id: 'page-experience', title: 'Experience', href: '/experience', type: 'Page',

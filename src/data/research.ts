@@ -151,6 +151,18 @@ export const conferencePosters: ConferencePoster[] = [
   },
 ]
 
+export const studentPresentation = {
+  id: 'zyzzogeton-2017',
+  title: 'The Study of Long-Period Plasma Waves in Earth’s Space Environment',
+  presenter: 'David Braun',
+  mentor: 'Professor Mark Engebretson',
+  event: 'Zyzzogeton Symposium',
+  location: 'Hoversten Chapel, Augsburg College, Minneapolis, MN',
+  date: 'April 12, 2017',
+  summary:
+    'I used a Fourier spectrogram from NASA’s Van Allen Probes and proton measurements from NOAA’s POES program to explain how electromagnetic ion cyclotron waves affect charged particles.',
+} as const
+
 // The authors thank David for data analysis. This is separate from his byline records.
 export const researchAcknowledgment = {
   id: 'proton-spectra',

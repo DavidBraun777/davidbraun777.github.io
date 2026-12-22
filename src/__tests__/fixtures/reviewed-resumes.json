@@ -1,6 +1,6 @@
 {
   "reviewedOn": "2026-12-22",
-  "review": "Reviewed the three coauthored 2017 posters, linked AGU titles in the CV, IDL work and separate proton study acknowledgment. Verified two pages and ten links per PDF.",
+  "review": "Reviewed the three coauthored 2017 conference posters, the separate Zyzzogeton presentation in the CV, AGU links, IDL work and the proton study acknowledgment. Verified two pages and ten links per PDF.",
   "documents": [
     {
       "href": "/resumes/David-J-Braun-Resume-Software-Platform-2026.pdf",
@@ -10,7 +10,7 @@
     {
       "href": "/resumes/David-J-Braun-CV-AI-Research-2026.pdf",
       "pages": 2,
-      "sha256": "5908ca8765679ac66321fe8484cac9304843201ad3f92af5de25320cd044ee21"
+      "sha256": "57228a8ebefb465ebde7aec9488871febf30e79681cf36e9229450bda2818db8"
     }
   ]
 }

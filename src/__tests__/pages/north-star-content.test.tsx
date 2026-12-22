@@ -74,6 +74,20 @@ describe('north-star page content', () => {
     expect(posters).not.toMatch(/SM[35]1B-\d+/)
   })
 
+  test('credits the campus poster presentation separately from the three conference posters', () => {
+    const research = renderToStaticMarkup(<ResearchPage />)
+    const presentation = research.split('id="research-zyzzogeton-2017"')[1]?.split('</section>')[0]
+    const posters = research.split('id="conference-posters"')[1]?.split('</section>')[0]
+
+    expect(posters).not.toContain('Zyzzogeton')
+    expect(presentation).toContain('Undergraduate Research Presentation')
+    expect(presentation).toContain('The Study of Long-Period Plasma Waves in Earth’s Space Environment')
+    expect(presentation).toContain('David Braun (presenter) · Professor Mark Engebretson (faculty mentor)')
+    expect(presentation).toContain('Zyzzogeton Symposium · Hoversten Chapel, Augsburg College, Minneapolis, MN · April 12, 2017')
+    expect(presentation).toContain('Fourier spectrogram from NASA’s Van Allen Probes')
+    expect(presentation).toContain('proton measurements from NOAA’s POES program')
+  })
+
   test('separates the proton study acknowledgment from the authored work inventory', () => {
     const experience = renderToStaticMarkup(<ExperiencePage />)
     const research = renderToStaticMarkup(<ResearchPage />)
