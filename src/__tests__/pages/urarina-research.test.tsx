@@ -8,6 +8,9 @@ import sitemap from '@/app/sitemap'
 
 const researchPath = '/research/urarina-hybrid-retrieval'
 const publicTitle = 'Hybrid Retrieval for Low-Resource Language Archives'
+const paperTitle =
+  'Hybrid Retrieval Evaluation for Low-Resource Language Archives: A Urarina–Spanish Case Study'
+const programUrl = 'https://lacci2026.up.edu.pe/#program'
 const approvedPriorWork = [
   {
     title: 'Urarina Field Note Restoration Using Machine Learning and Game Play',
@@ -24,10 +27,11 @@ const approvedExternalUrls = [
   'https://www.stthomas.edu/',
   'https://researchonline.stthomas.edu/esploro/profile/michael_dorin',
   'https://lacci2026.up.edu.pe/',
+  programUrl,
   'https://easychair.org/cfp/IEEE-LACCI-2026',
   ...approvedPriorWork.map(({ url }) => url),
 ]
-const priorManuscriptTitle =
+const manuscriptTitlePrefix =
   /Hybrid Retrieval Evaluation for Low-Resource Language Archives/i
 
 function renderPage(page: React.ReactNode) {
@@ -86,11 +90,24 @@ describe('Urarina research disclosure boundary', () => {
     }
   })
 
-  test('keeps the manuscript title, technical methods, and measured results out of copy and metadata', () => {
+  test('pairs the full paper title with the official session in the publication note only', () => {
+    const page = renderPage(<UrarinaResearchPage />)
+    const note = page.querySelector('[aria-labelledby="publication-note"]')
+    const citation = note?.querySelector('cite')
+    const program = note?.querySelector(`a[href="${programUrl}"]`)
+
+    expect(citation?.textContent).toBe(paperTitle)
+    expect(program?.textContent).toContain('Official IEEE LA-CCI 2026 program')
+    expect(note?.textContent).toContain('November 4 · Session 1 (H304) · 14:20–14:40')
+    citation?.remove()
+    expect(page.textContent).not.toMatch(manuscriptTitlePrefix)
+    expect(JSON.stringify(metadata)).not.toMatch(manuscriptTitlePrefix)
+  })
+
+  test('keeps technical methods and measured results out of copy and metadata', () => {
     const page = renderPage(<UrarinaResearchPage />)
     const publicContent = `${page.textContent} ${JSON.stringify(metadata)}`
 
-    expect(publicContent).not.toMatch(priorManuscriptTitle)
     expect(publicContent).not.toMatch(
       /\b(?:BM25|TF[- ]?IDF|FAISS|MRR|Hit@\d*|Reciprocal Rank Fusion|ablation|benchmark|phonetic alignment|train\/test)\b/i
     )
@@ -153,7 +170,7 @@ describe('Urarina research disclosure boundary', () => {
 
     expect(projectLink).not.toBeNull()
     expect(projectCard?.querySelector('h3')?.textContent?.trim()).toBe(publicTitle)
-    expect(page.textContent).not.toMatch(priorManuscriptTitle)
+    expect(page.textContent).not.toMatch(manuscriptTitlePrefix)
     expect(sitemap().filter(({ url }) => url === `https://dbraun.io${researchPath}`)).toHaveLength(1)
   })
 })

@@ -101,6 +101,17 @@ export default function UrarinaResearchPage() {
           <h2 id="publication-note" className="text-lg font-semibold text-text-primary">
             Publication note
           </h2>
+          <p className="mt-3 text-base font-medium leading-7 text-text-primary">
+            <cite className="not-italic">{research.paperTitle}</cite>
+          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <ExternalLinkAction href={research.conference.programUrl}>
+              Official IEEE LA-CCI 2026 program
+            </ExternalLinkAction>
+            <span className="text-sm leading-6 text-text-secondary">
+              {research.conference.programSession}
+            </span>
+          </div>
           <p className="mt-2 max-w-4xl text-sm leading-7 text-text-secondary">
             {research.publicationNote}
           </p>

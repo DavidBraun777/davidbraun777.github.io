@@ -3,6 +3,8 @@
 export const urarinaResearch = {
   path: '/research/urarina-hybrid-retrieval',
   title: 'Hybrid Retrieval for Low-Resource Language Archives',
+  paperTitle:
+    'Hybrid Retrieval Evaluation for Low-Resource Language Archives: A Urarina–Spanish Case Study',
   subtitle:
     'Graduate research exploring information retrieval for a multimodal Urarina–Spanish archival collection at the University of St. Thomas.',
   description:
@@ -63,6 +65,8 @@ export const urarinaResearch = {
     platformDescription: 'EasyChair was used as the conference submission/review platform.',
     // Public conference information, verified against the official site and CFP.
     url: 'https://lacci2026.up.edu.pe/',
+    programUrl: 'https://lacci2026.up.edu.pe/#program',
+    programSession: 'November 4 · Session 1 (H304) · 14:20–14:40',
     cfpUrl: 'https://easychair.org/cfp/IEEE-LACCI-2026',
   },
 } as const
