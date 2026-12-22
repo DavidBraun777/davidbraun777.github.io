@@ -18,6 +18,7 @@ import reviewedResumes from '../fixtures/reviewed-resumes.json'
 
 const industryPath = '/resumes/David-J-Braun-Resume-Software-Platform-2026.pdf'
 const researchPath = '/resumes/David-J-Braun-CV-AI-Research-2026.pdf'
+const emicPath = '/papers/Engebretson-et-al-2018-EMIC.pdf'
 
 function render(component: ReactNode) {
   return new DOMParser().parseFromString(renderToStaticMarkup(component), 'text/html')
@@ -48,13 +49,21 @@ describe('résumé and CV directory', () => {
     expect(researchCv.requestHref).toBe('/contact?type=research')
   })
 
-  test('publishes only the two reviewed PDFs without editable sources, staging files, or manuscripts', () => {
+  test('publishes only the reviewed résumé, CV and EMIC article without drafts or sources', () => {
     const reviewedPaths = reviewedResumes.documents.map(({ href }) => href)
     expect(resumeDocuments.map(({ href }) => href)).toEqual(reviewedPaths)
     const publicFiles = readdirSync(resolve(process.cwd(), 'public'), { recursive: true, encoding: 'utf8' })
       .map((path) => `/${path.replace(/\\/g, '/')}`)
-    expect(publicFiles.filter((path) => /\.pdf$/i.test(path)).sort()).toEqual([...reviewedPaths].sort())
+    expect(publicFiles.filter((path) => /\.pdf$/i.test(path)).sort()).toEqual([...reviewedPaths, emicPath].sort())
     expect(publicFiles.filter((path) => /\.(?:docx?|odt|tex)$|staging|manuscript/i.test(path))).toEqual([])
+  })
+
+  test('matches the published EMIC PDF to the checksum in the NOAA repository', () => {
+    // https://repository.library.noaa.gov/view/noaa/21556
+    const bytes = readFileSync(resolve(process.cwd(), 'public', emicPath.slice(1)))
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(
+      'ae3208c413db5792b46b9f837011577416c3ac9e768c8bc6c3627b388f7fc85d'
+    )
   })
 
   // The fixture records the review date and strict parsing of two-page PDFs;

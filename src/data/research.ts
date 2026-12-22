@@ -38,8 +38,14 @@ export interface PeerReviewedPublication {
   title: string
   authors: string
   journal: string
+  volumeAndPages?: string
   year: string
   doiUrl: VerifiedAuthoredDoiUrl
+  publishedPdf?: {
+    href: string
+    details: string
+    copyright: string
+  }
   verifiedIdentity: VerifiedAuthoredWorkIdentity
   studyContext: string
   webOfScienceId: string
@@ -112,8 +118,14 @@ export const peerReviewedPublications: PeerReviewedPublication[] = [
     authors:
       'M. J. Engebretson, J. L. Posch, D. J. Braun, W. Li, Q. Ma, A. C. Kellerman, C.-L. Huang, S. G. Kanekal, C. A. Kletzing, J. R. Wygant, et al.',
     journal: 'Journal of Geophysical Research: Space Physics',
+    volumeAndPages: '123, 6394–6423',
     year: '2018',
     doiUrl: 'https://doi.org/10.1029/2018JA025505',
+    publishedPdf: {
+      href: '/papers/Engebretson-et-al-2018-EMIC.pdf',
+      details: '30 pages · 11.3 MB',
+      copyright: '© 2018 American Geophysical Union. All rights reserved.',
+    },
     verifiedIdentity:
       verifiedAuthoredWorkIdentities['https://doi.org/10.1029/2018JA025505'],
     studyContext:

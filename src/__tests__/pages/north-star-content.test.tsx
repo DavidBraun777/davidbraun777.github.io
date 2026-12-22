@@ -148,6 +148,18 @@ describe('north-star page content', () => {
     expect(research).toContain('limited to simulation')
   })
 
+  test('offers the published PDF only with its EMIC citation, DOI and copyright', () => {
+    const research = renderToStaticMarkup(<ResearchPage />)
+    const article = research.split('id="research-emic-wave-events"')[1]?.split('</article>')[0]
+    const pdf = 'href="/papers/Engebretson-et-al-2018-EMIC.pdf"'
+
+    expect(research.split(pdf)).toHaveLength(2)
+    expect(article).toContain(pdf)
+    expect(article).toContain('download=""')
+    expect(article).toContain('href="https://doi.org/10.1029/2018JA025505"')
+    expect(article).toContain('© 2018 American Geophysical Union. All rights reserved.')
+  })
+
   test('keeps legitimate REPT context without exposing the identity collision', () => {
     const markup = renderToStaticMarkup(<ResearchPage />)
 
