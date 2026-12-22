@@ -7,7 +7,7 @@ import { ExternalLinkAction } from '@/components/ui/external-link-action'
 import { SectionHeader } from '@/components/ui/section-header'
 import {
   acceptedConferencePapers,
-  conferenceAbstracts,
+  conferencePosters,
   peerReviewedPublications,
   professionalAffiliations,
   proposedDoctoralResearch,
@@ -104,10 +104,11 @@ export default function ResearchPage() {
             <p className="mt-4 text-sm leading-7 text-text-secondary">
               I worked full-time in the summers of 2016 and 2017 as an undergraduate
               research assistant in space physics at Augsburg University. With Professor
-              Mark Engebretson, I analyzed satellite and ground-based magnetometer data
-              for electromagnetic ion cyclotron (EMIC) waves. I contributed to two 2017
-              AGU Fall Meeting abstracts and coauthored a 2018 article in the Journal of
-              Geophysical Research: Space Physics. Our study combined EMIC-wave
+              Mark Engebretson, I studied electromagnetic ion cyclotron (EMIC) waves
+              and magnetic impulse events. I adapted IDL code to convert magnetometer
+              records and used IDL and Python to plot satellite and ground-based data.
+              I coauthored three conference posters in 2017 and a 2018 article in the
+              Journal of Geophysical Research: Space Physics. Our study combined EMIC-wave
               observations with radiation-belt measurements from REPT and MagEIS aboard
               NASA&apos;s Van Allen Probes to examine relativistic and ultrarelativistic
               electron flux behavior. Work with large-scale scientific data led through
@@ -236,31 +237,42 @@ export default function ResearchPage() {
           </div>
         </section>
 
-        <section>
+        <section id="conference-posters" tabIndex={-1} className="scroll-mt-28">
           <SectionHeader
             align="left"
-            title="Conference Abstracts"
-            subtitle="Meeting abstracts are kept distinct from peer-reviewed journal publications."
+            title="Conference Posters"
+            subtitle="I coauthored one poster for the GEM Workshop and two for the AGU Fall Meeting. The AGU titles link to the meeting abstracts."
           />
-          <div className="grid gap-5 lg:grid-cols-2">
-            {conferenceAbstracts.map((abstract) => (
+          <div className="grid gap-5 lg:grid-cols-3">
+            {conferencePosters.map((poster) => (
               <article
-                key={abstract.id}
-                id={`research-${abstract.id}`}
+                key={poster.id}
+                id={`research-${poster.id}`}
                 tabIndex={-1}
                 className="scroll-mt-28 rounded-[1.75rem] border border-border-subtle bg-background-elevated p-6 shadow-sm"
               >
-                <Badge variant="outline">Conference abstract</Badge>
+                <Badge variant="outline">Poster coauthor</Badge>
                 <h3 className="mt-4 text-xl font-semibold tracking-tight text-text-primary">
-                  {abstract.title}
+                  {poster.abstractUrl ? (
+                    <a
+                      href={poster.abstractUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link-primary underline decoration-1 underline-offset-4 hover:text-link-primary-hover"
+                    >
+                      {poster.title}
+                      <ArrowUpRight aria-hidden="true" className="ml-1 inline h-4 w-4" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : poster.title}
                 </h3>
                 <p className="mt-3 text-sm font-medium text-text-primary">
-                  {abstract.contributors}
+                  {poster.contributors}
                 </p>
                 <p className="mt-3 text-sm leading-7 text-text-secondary">
-                  {abstract.venue} · {abstract.abstractNumber}
+                  {poster.venue} · {poster.location}
                 </p>
-                <p className="mt-1 text-sm text-text-muted">{abstract.date}</p>
+                <p className="mt-1 text-sm text-text-muted">{poster.date}</p>
               </article>
             ))}
           </div>

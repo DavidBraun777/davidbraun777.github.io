@@ -1,16 +1,16 @@
 {
   "reviewedOn": "2026-12-22",
-  "review": "Reviewed separate research acknowledgment, Urarina study and follow-up dates, conference status, work arrangements and profile links. Verified strict two-page parsing, rendered pages and ten links per PDF.",
+  "review": "Reviewed the three coauthored 2017 posters, linked AGU titles in the CV, IDL work and separate proton study acknowledgment. Verified two pages and ten links per PDF.",
   "documents": [
     {
       "href": "/resumes/David-J-Braun-Resume-Software-Platform-2026.pdf",
       "pages": 2,
-      "sha256": "dfebd4562f361176a021f542ded7de53c4b241afe90521706b62ca4c3b4096d7"
+      "sha256": "cef81bead3663108851cfb5fe3da1b9963c5b72f1c0ece050aae5178bccbaf19"
     },
     {
       "href": "/resumes/David-J-Braun-CV-AI-Research-2026.pdf",
       "pages": 2,
-      "sha256": "ed7018107d0b09adea0f87b5109c1faab23f996bb06e897d961da8792d0aef58"
+      "sha256": "5908ca8765679ac66321fe8484cac9304843201ad3f92af5de25320cd044ee21"
     }
   ]
 }

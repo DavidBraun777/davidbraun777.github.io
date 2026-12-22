@@ -54,6 +54,26 @@ describe('north-star page content', () => {
     expect(research).toContain('full-time in the summers of 2016 and 2017')
   })
 
+  test('presents three separate 2017 poster credits and links both AGU abstracts by title', () => {
+    const research = renderToStaticMarkup(<ResearchPage />)
+    const posters = research.split('id="conference-posters"')[1]?.split('</section>')[0] ?? ''
+    const experience = renderToStaticMarkup(<ExperiencePage />)
+    const story = renderToStaticMarkup(<CareerStoryPage />)
+
+    expect(experience).toContain('href="/research#conference-posters"')
+    expect(experience).toContain('cataloged magnetic impulse events')
+    expect(story).toContain('one at GEM and two at AGU')
+    expect(posters.match(/Poster coauthor/g)).toHaveLength(3)
+    expect(posters).toContain('High Latitude Magnetic Impulse Events in the Evening Sector in Eastern North America')
+    expect(posters).toContain('M. J. Engebretson, M. Connors, J. L. Posch, and D. J. Braun')
+    expect(posters).toContain('2017 GEM Workshop · Portsmouth, VA')
+    expect(posters).toContain('June 22, 2017')
+    expect(posters).toContain('Martin G. Connors, David Braun, Mark J. Engebretson, Jennifer L. Posch')
+    expect(posters).toMatch(/Paper\/283832"[^>]*>Nightside High Latitude Magnetic Impulse Events/)
+    expect(posters).toMatch(/Paper\/221538"[^>]*>EMIC wave events during the four QARBM challenge intervals/)
+    expect(posters).not.toMatch(/SM[35]1B-\d+/)
+  })
+
   test('separates the proton study acknowledgment from the authored work inventory', () => {
     const experience = renderToStaticMarkup(<ExperiencePage />)
     const research = renderToStaticMarkup(<ResearchPage />)

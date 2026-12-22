@@ -91,6 +91,10 @@ import type { SearchIndex } from '@/lib/search/types'
 // The new acknowledgment adds one record and one result for "research". All
 // 568 existing targets, scores and relative order remain intact. Only the
 // People's Connection snippets for "Next.js" and "VIFG" changed.
+// Reviewed the 2017 conference posters against 3584c5a. GEM adds one record.
+// All 569 previous targets retain their URLs and relative order. The two AGU
+// entries, Research overview and two Augsburg descriptions changed. Only the
+// two Augsburg results for "research" changed across the 20 sampled queries.
 function canonical(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonical)
   if (value && typeof value === 'object') return Object.fromEntries(
@@ -117,7 +121,7 @@ const queries = [
   ["Next.js",12,"3a9741e117a717958e9888b619636b7eb7a7df06dec0334adce26dcb45bb90bb"],
   ["Urarina",1,"8bd51e9b2651570c1fe0c8926a4124211740fbe9a23d48219c952d41a854e866"],
   ["VIFG",7,"88c70c1796d6b396e3cfb595fb2751de9d795a03a2cdb81787b5a03c06673bb4"],
-  ["research",22,"daea73291cade727f965d0e5f0f9465ff70f605477fa6a686db54f382d82ee23"],
+  ["research",22,"17c72ae4d10242b666990b97d47e86192c58ef5c6c55f78f677a3cf640f236fa"],
   ["semantic retrieval",4,"6721883c4454c9a2f0547904fd43be2f675c23b2f2bc6c1c3bce81ab03960d77"],
   ["automation workflow",15,"582ee9c734930496dfee8d3f8c3913a2e94fa7ab1e26ba32d59ca6d30b538459"],
   ["data platform",11,"def0943362c8d8549b032bf74e87f456fc2596711821468a230b9735c899d188"],
@@ -127,11 +131,11 @@ const queries = [
 
 describe('published search compatibility with ba84b4d and reviewed editorial updates', () => {
   test('preserves all public records, destinations and project target metadata', () => {
-    expect(index.records).toHaveLength(569)
-    expect(digest(index)).toBe('137033944b48b687d79bdea30ef1316ad5fadf5ac87e4cb8023065bb08c8fadd')
+    expect(index.records).toHaveLength(570)
+    expect(digest(index)).toBe('ee196f44af556a57340527275bcab377ab8f1333db6fa3e133ac9bf49edabaea')
     const inventory = index.records.map(record => ({ id: record.id, href: record.href, destination: record.destination, cells: record.cells }))
     expect(index.records.reduce((count, record) => count + Number(!!record.destination) + (record.cells?.length ?? 0), 0)).toBe(611)
-    expect(digest(inventory)).toBe('505da124349347a8371485ea93e1d12f99c3a8210e9374b2e7429ea15ca3e690')
+    expect(digest(inventory)).toBe('73eee9e6345fccc940dd60d68b24b3f180bc65a9f3ee9b8c8369b985561aef3b')
     const projects = allSystems.map(system => ({ id: system.id, destinations: createProjectContent(system).destinations }))
     expect(digest(projects)).toBe('b0e8539a8956dd4a7180b7128c23c6b4413c8aa7e4370c6ac0128c68ea2f4adc')
   })

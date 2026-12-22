@@ -3,7 +3,7 @@ import { architectureSkillLayers, careerStoryStages } from '@/data/career-story'
 import { certifications, education } from '@/data/education'
 import { experiences } from '@/data/experience'
 import { servicesOffered } from '@/data/profile'
-import { acceptedConferencePapers, conferenceAbstracts, peerReviewedPublications, professionalAffiliations, researchAcknowledgment, researchAreas, researchProfileLinks } from '@/data/research'
+import { acceptedConferencePapers, conferencePosters, peerReviewedPublications, professionalAffiliations, researchAcknowledgment, researchAreas, researchProfileLinks } from '@/data/research'
 import { resumeDocuments } from '@/data/resumes'
 import { engagementOffers } from '@/data/services'
 import { allSystems, type FeaturedSystemCaseStudy } from '@/data/systems'
@@ -97,11 +97,12 @@ function researchRecords(): SearchRecord[] {
       body: text(publication.authors, publication.verifiedIdentity.bylineName,
         publication.verifiedIdentity.affiliation, publication.webOfScienceId),
     })),
-    ...conferenceAbstracts.map((abstract): SearchRecord => ({
-      id: `research-${abstract.id}`, title: abstract.title,
-      href: `/research#research-${abstract.id}`, type: 'Research',
-      description: `${abstract.venue} · ${abstract.abstractNumber} · ${abstract.date}`,
-      tags: ['Conference abstract'], headings: [], body: abstract.contributors,
+    ...conferencePosters.map((poster): SearchRecord => ({
+      id: `research-${poster.id}`, title: poster.title,
+      href: `/research#research-${poster.id}`, type: 'Research',
+      description: `${poster.venue} · ${poster.location} · ${poster.date}`,
+      tags: poster.abstractUrl ? ['Conference poster', 'AGU abstract'] : ['Conference poster'],
+      headings: [], body: poster.contributors,
     })),
     {
       id: `research-${researchAcknowledgment.id}`, title: researchAcknowledgment.title,

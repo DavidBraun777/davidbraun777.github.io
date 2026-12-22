@@ -45,11 +45,12 @@ export interface PeerReviewedPublication {
   webOfScienceId: string
 }
 
-export interface ConferenceAbstract {
+export interface ConferencePoster {
   id: string
   title: string
   venue: string
-  abstractNumber: string
+  location: string
+  abstractUrl?: string
   date: string
   contributors: string
 }
@@ -121,12 +122,13 @@ export const peerReviewedPublications: PeerReviewedPublication[] = [
   },
 ]
 
-export const conferenceAbstracts: ConferenceAbstract[] = [
+export const conferencePosters: ConferencePoster[] = [
   {
     id: 'emic-wave-events-agu-2017',
     title: 'EMIC wave events during the four QARBM challenge intervals',
     venue: '2017 AGU Fall Meeting',
-    abstractNumber: 'SM51B-1176',
+    location: 'New Orleans, LA',
+    abstractUrl: 'https://agu.confex.com/agu/fm17/meetingapp.cgi/Paper/221538',
     date: 'December 15, 2017',
     contributors: 'Mark J. Engebretson, Jennifer L. Posch, David Braun, et al.',
   },
@@ -134,9 +136,18 @@ export const conferenceAbstracts: ConferenceAbstract[] = [
     id: 'magnetic-impulse-events-agu-2017',
     title: 'Nightside High Latitude Magnetic Impulse Events',
     venue: '2017 AGU Fall Meeting',
-    abstractNumber: 'SM31B-2629',
+    location: 'New Orleans, LA',
+    abstractUrl: 'https://agu.confex.com/agu/fm17/meetingapp.cgi/Paper/283832',
     date: 'December 13, 2017',
-    contributors: 'Mark J. Engebretson, Jennifer L. Posch, David Braun, et al.',
+    contributors: 'Martin G. Connors, David Braun, Mark J. Engebretson, Jennifer L. Posch, et al.',
+  },
+  {
+    id: 'evening-magnetic-impulse-events-gem-2017',
+    title: 'High Latitude Magnetic Impulse Events in the Evening Sector in Eastern North America',
+    venue: '2017 GEM Workshop',
+    location: 'Portsmouth, VA',
+    date: 'June 22, 2017',
+    contributors: 'M. J. Engebretson, M. Connors, J. L. Posch, and D. J. Braun',
   },
 ]
 
