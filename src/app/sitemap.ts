@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { getAllPosts } from '@/lib/mdx'
 import { allSystems } from '@/data/systems'
+import { studentPresentation } from '@/data/research'
 import { urarinaResearch } from '@/data/urarina-research'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -35,6 +36,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${baseUrl}${urarinaResearch.path}`,
       changeFrequency: 'monthly' as const,
+      priority: 0.65,
+    },
+    {
+      url: `${baseUrl}${studentPresentation.path}`,
+      changeFrequency: 'yearly' as const,
       priority: 0.65,
     },
     {
