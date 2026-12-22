@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Download } from 'lucide-react'
 import { PageIntro } from '@/components/site/page-intro'
 import { Badge } from '@/components/ui/badge'
 import { ExternalLinkAction } from '@/components/ui/external-link-action'
@@ -210,6 +210,7 @@ export default function ResearchPage() {
                 </p>
                 <p className="mt-2 text-sm leading-7 text-text-secondary">
                   <cite>{publication.journal}</cite>
+                  {publication.volumeAndPages && `, ${publication.volumeAndPages}`}
                 </p>
                 <p className="mt-1 font-mono text-xs text-text-muted">
                   Web of Science: {publication.webOfScienceId}
@@ -228,11 +229,26 @@ export default function ResearchPage() {
                 <p className="mt-5 text-sm leading-7 text-text-secondary">
                   {publication.studyContext}
                 </p>
-                <div className="mt-5">
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  {publication.publishedPdf && (
+                    <a
+                      href={publication.publishedPdf.href}
+                      download
+                      className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-background-subtle px-4 py-2 text-sm font-medium text-link-primary transition-colors hover:border-border-strong hover:text-link-primary-hover"
+                    >
+                      <Download aria-hidden="true" className="h-4 w-4 shrink-0" />
+                      Download published paper (PDF)
+                    </a>
+                  )}
                   <ExternalLinkAction href={publication.doiUrl}>
                     View DOI record
                   </ExternalLinkAction>
                 </div>
+                {publication.publishedPdf && (
+                  <p className="mt-3 text-sm leading-6 text-text-secondary">
+                    {publication.publishedPdf.details} · {publication.publishedPdf.copyright}
+                  </p>
+                )}
               </article>
             ))}
           </div>
