@@ -49,6 +49,21 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    id: 'ust-scale',
+    company: 'University of St. Thomas',
+    companyUrl: 'https://www.stthomas.edu/',
+    role: 'Graduate Research Assistant · SCALE',
+    department: 'Electrical and Computer Engineering',
+    location: 'Saint Paul, Minnesota',
+    startDate: 'September 2026',
+    endDate: null,
+    description:
+      'Working with Professor Hassan Salamy, I built a PX4 and Gazebo workflow to inject software faults into simulated drone flights. I evaluated classifiers on 2,134 eligible simulations and checked whether I could reproduce their predictions.',
+    highlights: [],
+    projectLinks: [{ label: 'View the SCALE study', href: '/research#research-scale' }],
+    technologies: ['PX4', 'Gazebo', 'MAVSDK', 'Python'],
+  },
+  {
     id: 'ust-support',
     company: 'University of St. Thomas',
     companyUrl: 'https://www.stthomas.edu/',

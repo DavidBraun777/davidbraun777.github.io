@@ -20,7 +20,7 @@ import { createPageMetadata } from '@/lib/seo'
 export const metadata: Metadata = createPageMetadata({
   title: 'Research',
   description:
-    'Artificial intelligence and systems research by David Braun, including information retrieval for low-resource-language archives and peer-reviewed space-physics work.',
+    'Artificial intelligence and systems research by David Braun, including low-resource language retrieval, simulated drone fault diagnosis and space physics.',
   path: '/research',
 })
 
@@ -31,7 +31,7 @@ export default function ResearchPage() {
         <PageIntro
           eyebrow="Research"
           title="Research across artificial intelligence, language, and physical systems."
-          description={`${proposedDoctoralResearch} My current work includes hybrid information retrieval for Urarina–Spanish archives while I complete an M.S. in Artificial Intelligence at the University of St. Thomas.`}
+          description={`${proposedDoctoralResearch} At the University of St. Thomas, I study how to search Urarina–Spanish archives and how to diagnose software faults in simulated drone flights.`}
           actions={[
             { label: 'Discuss Research', href: '/contact?type=research' },
             {
@@ -48,7 +48,7 @@ export default function ResearchPage() {
             <SectionHeader
               align="left"
               title="Research context"
-              subtitle="Interdisciplinary work grounded in careful data processing, evaluation, and technically accurate system boundaries."
+              subtitle="Across language archives, drone simulations and space physics, I study what the available evidence can tell us and where it falls short."
             />
           </div>
           <article className="rounded-[1.75rem] border border-border-subtle bg-background-elevated p-6 shadow-sm">
@@ -66,7 +66,33 @@ export default function ResearchPage() {
               research; it is not presented as full machine translation.
             </p>
           </article>
-          <article className="rounded-[1.75rem] border border-border-subtle bg-background-elevated p-6 shadow-sm">
+          <article
+            id="research-scale"
+            tabIndex={-1}
+            className="scroll-mt-28 rounded-[1.75rem] border border-border-subtle bg-background-elevated p-6 shadow-sm"
+          >
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-link-primary">
+              SCALE · University of St. Thomas
+            </p>
+            <h3 className="mt-3 text-2xl font-semibold tracking-tight text-text-primary">
+              Diagnosing software faults in simulated drone flights
+            </h3>
+            <p className="mt-4 text-sm leading-7 text-text-secondary">
+              When telemetry goes quiet, how can we tell whether the monitoring software
+              is still running? I compared two random forest classifiers on 430 held-out
+              simulations using PX4 and Gazebo. Adding a heartbeat signal from the monitor
+              helped distinguish fault types. Both models still missed some faults.
+              These findings are limited to simulation.
+            </p>
+            <Link
+              href="/experience#experience-ust-scale"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-link-primary hover:text-link-primary-hover"
+            >
+              My role in SCALE
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          </article>
+          <article className="rounded-[1.75rem] border border-border-subtle bg-background-elevated p-6 shadow-sm lg:col-span-2">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-link-primary">
               Earlier scientific research
             </p>

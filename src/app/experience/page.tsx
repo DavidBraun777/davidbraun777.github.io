@@ -52,9 +52,13 @@ const experienceSignals = [
   },
 ]
 
-const universityRole = experiences.find((experience) => experience.id === 'ust-support')
+function isCurrentUniversityRole(experience: Experience) {
+  return experience.company === 'University of St. Thomas' && experience.endDate === null
+}
+
+const universityRoles = experiences.filter(isCurrentUniversityRole)
 const chronologicalExperience = experiences.filter(
-  (experience) => experience.id !== 'ust-support'
+  (experience) => !isCurrentUniversityRole(experience)
 )
 
 export default function ExperiencePage() {
@@ -100,33 +104,39 @@ export default function ExperiencePage() {
           </div>
         </section>
 
-        {universityRole ? (
+        {universityRoles.length > 0 ? (
           <section>
             <SectionHeader
               align="left"
-              title="Current University of St. Thomas role"
-              subtitle="Graduate work paired with direct support inside the Department of Software Engineering and Data Science."
+              title="Current University of St. Thomas roles"
+              subtitle="Graduate research, tutoring and computer systems support."
             />
-            <article
-              id={`experience-${universityRole.id}`}
-              tabIndex={-1}
-              className="scroll-mt-28 rounded-[1.75rem] border border-border-subtle bg-background-elevated p-6 shadow-sm"
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="secondary">Current</Badge>
-                <Badge variant="outline">{formatExperiencePeriod(universityRole)}</Badge>
-              </div>
-              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-text-primary">
-                {universityRole.role}
-              </h3>
-              <p className="mt-2 font-medium text-link-primary">{universityRole.company}</p>
-              <p className="mt-1 text-sm text-text-muted">
-                {[universityRole.department, universityRole.location].filter(Boolean).join(' · ')}
-              </p>
-              <p className="mt-4 max-w-4xl text-sm leading-7 text-text-secondary">
-                {universityRole.description}
-              </p>
-            </article>
+            <div className="grid gap-5 lg:grid-cols-2">
+              {universityRoles.map((universityRole) => (
+                <article
+                  key={universityRole.id}
+                  id={`experience-${universityRole.id}`}
+                  tabIndex={-1}
+                  className="scroll-mt-28 rounded-[1.75rem] border border-border-subtle bg-background-elevated p-6 shadow-sm"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="secondary">Current</Badge>
+                    <Badge variant="outline">{formatExperiencePeriod(universityRole)}</Badge>
+                  </div>
+                  <h3 className="mt-4 text-2xl font-semibold tracking-tight text-text-primary">
+                    {universityRole.role}
+                  </h3>
+                  <p className="mt-2 font-medium text-link-primary">{universityRole.company}</p>
+                  <p className="mt-1 text-sm text-text-muted">
+                    {[universityRole.department, universityRole.location].filter(Boolean).join(' · ')}
+                  </p>
+                  <p className="mt-4 max-w-4xl text-sm leading-7 text-text-secondary">
+                    {universityRole.description}
+                  </p>
+                  <ProjectLinks links={universityRole.projectLinks} />
+                </article>
+              ))}
+            </div>
           </section>
         ) : null}
 
@@ -328,20 +338,7 @@ function ExperiencePanel({
           ))}
         </ul>
       ) : null}
-      {experience.projectLinks?.length ? (
-        <div className="mt-5 flex flex-wrap gap-4">
-          {experience.projectLinks.map((project) => (
-            <Link
-              key={project.href}
-              href={project.href}
-              className="inline-flex items-center gap-2 text-sm font-medium text-link-primary transition-colors hover:text-link-primary-hover"
-            >
-              {project.label}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          ))}
-        </div>
-      ) : null}
+      <ProjectLinks links={experience.projectLinks} />
       {experience.technologies ? (
         <div className="mt-5 flex flex-wrap gap-2">
           {experience.technologies.map((technology) => (
@@ -352,6 +349,25 @@ function ExperiencePanel({
         </div>
       ) : null}
     </DisclosurePanel>
+  )
+}
+
+function ProjectLinks({ links }: { links: Experience['projectLinks'] }) {
+  if (!links?.length) return null
+
+  return (
+    <div className="mt-5 flex flex-wrap gap-4">
+      {links.map((project) => (
+        <Link
+          key={project.href}
+          href={project.href}
+          className="inline-flex items-center gap-2 text-sm font-medium text-link-primary transition-colors hover:text-link-primary-hover"
+        >
+          {project.label}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      ))}
+    </div>
   )
 }
 

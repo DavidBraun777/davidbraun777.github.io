@@ -68,6 +68,20 @@ describe('north-star page content', () => {
     expect(markup).toContain('Reliability')
   })
 
+  test('links the SCALE assistantship to the simulation study in both directions', () => {
+    const experience = renderToStaticMarkup(<ExperiencePage />)
+    const research = renderToStaticMarkup(<ResearchPage />)
+
+    expect(experience).toContain('id="experience-ust-scale"')
+    expect(experience).toContain('Graduate Research Assistant · SCALE')
+    expect(experience).toContain('href="/research#research-scale"')
+    expect(experience).toContain('id="experience-ust-support"')
+    expect(research).toContain('id="research-scale"')
+    expect(research).toContain('href="/experience#experience-ust-scale"')
+    expect(research).toContain('430 held-out')
+    expect(research).toContain('limited to simulation')
+  })
+
   test('keeps legitimate REPT context without exposing the identity collision', () => {
     const markup = renderToStaticMarkup(<ResearchPage />)
 
