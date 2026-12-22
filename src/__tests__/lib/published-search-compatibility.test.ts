@@ -80,6 +80,10 @@ import type { SearchIndex } from '@/lib/search/types'
 // All 551 prior records retain their URLs and relative order, including every
 // published project anchor. Only RAGeATM changes (11 records updated, 16 added).
 // Other projects and all non-RAGeATM results in the 20 queries remain identical.
+// Reviewed the SCALE assistantship against e7f4fc9. The new experience anchor
+// adds one record and one result for "research". All 567 earlier records,
+// project destinations and previous scores, snippets and relative order across
+// all 20 queries remain identical.
 function canonical(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonical)
   if (value && typeof value === 'object') return Object.fromEntries(
@@ -106,7 +110,7 @@ const queries = [
   ["Next.js",12,"3525345bcebc41134fd987d86f7bf0029f6745ef2c24664b6416f8cf9daf4b32"],
   ["Urarina",1,"8bd51e9b2651570c1fe0c8926a4124211740fbe9a23d48219c952d41a854e866"],
   ["VIFG",7,"dde44002c6ba93fa217d14f314a24c19f73a6b95d65933ea078b4a09eb4e1c35"],
-  ["research",20,"85b54c051d41b7e7a35d47bf330bd0d9de2abc256ed4baf80421986d02759285"],
+  ["research",21,"551c478a285038ffe2136113366781cb51af865b08b74161e0a161555bd097f2"],
   ["semantic retrieval",4,"6721883c4454c9a2f0547904fd43be2f675c23b2f2bc6c1c3bce81ab03960d77"],
   ["automation workflow",15,"582ee9c734930496dfee8d3f8c3913a2e94fa7ab1e26ba32d59ca6d30b538459"],
   ["data platform",11,"def0943362c8d8549b032bf74e87f456fc2596711821468a230b9735c899d188"],
@@ -116,11 +120,11 @@ const queries = [
 
 describe('published search compatibility with ba84b4d and reviewed editorial updates', () => {
   test('preserves all public records, destinations and project target metadata', () => {
-    expect(index.records).toHaveLength(567)
-    expect(digest(index)).toBe('cc2f3af5ca250a21ffee22bad966329002b0eee5a6cefb595a3e0285a83ead98')
+    expect(index.records).toHaveLength(568)
+    expect(digest(index)).toBe('d3105e50dee9cadb2e67ca39ae48153c7b2bfdb19e2c074b21b42ef4271461cc')
     const inventory = index.records.map(record => ({ id: record.id, href: record.href, destination: record.destination, cells: record.cells }))
     expect(index.records.reduce((count, record) => count + Number(!!record.destination) + (record.cells?.length ?? 0), 0)).toBe(611)
-    expect(digest(inventory)).toBe('a51e921514ea699b3b61f9470f79dafa0f6bccd0679d7863528c3c8a31ba0f47')
+    expect(digest(inventory)).toBe('1e15cf6e0cfffa87ca79ed6e1436914f38c626e8d6275e58b93e0a0f7f332037')
     const projects = allSystems.map(system => ({ id: system.id, destinations: createProjectContent(system).destinations }))
     expect(digest(projects)).toBe('b0e8539a8956dd4a7180b7128c23c6b4413c8aa7e4370c6ac0128c68ea2f4adc')
   })
