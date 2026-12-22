@@ -19,7 +19,7 @@ export const experiences: Experience[] = [
     id: 'peoples-connection',
     company: "People's Connection LLC",
     role: 'Founder & Principal Software Engineer',
-    location: 'New Brighton, MN (Remote)',
+    location: 'New Brighton, MN',
     startDate: 'June 2020',
     endDate: null,
     description:
@@ -116,7 +116,7 @@ export const experiences: Experience[] = [
     company: 'Securian Financial',
     companyUrl: 'https://www.securian.com/',
     role: 'Infrastructure Engineer',
-    location: 'St. Paul, MN (Remote)',
+    location: 'St. Paul, MN (Hybrid)',
     startDate: 'October 2022',
     endDate: 'March 2024',
     description:
@@ -234,8 +234,10 @@ export const experiences: Experience[] = [
     highlights: [
       'Processed satellite and ground-based observations in IDL and Python',
       'Generated FFT plots and spectrograms and reviewed them for candidate wave events',
+      'Helped identify precipitating proton events in POES satellite data, a contribution acknowledged by Summers et al. in 2017',
       'Contributed to two 2017 AGU Fall Meeting abstracts and coauthored a 2018 article in the Journal of Geophysical Research: Space Physics',
     ],
+    projectLinks: [{ label: 'View the 2017 acknowledgment', href: '/research#research-proton-spectra' }],
     technologies: ['IDL', 'Python', 'FFT', 'Magnetometer Data', 'Space Weather'],
   },
 ]

@@ -11,6 +11,7 @@ import {
   peerReviewedPublications,
   professionalAffiliations,
   proposedDoctoralResearch,
+  researchAcknowledgment,
   researchAreas,
   researchProfileLinks,
 } from '@/data/research'
@@ -31,7 +32,7 @@ export default function ResearchPage() {
         <PageIntro
           eyebrow="Research"
           title="Research across artificial intelligence, language, and physical systems."
-          description={`${proposedDoctoralResearch} At the University of St. Thomas, I study how to search Urarina–Spanish archives and how to diagnose software faults in simulated drone flights.`}
+          description={`${proposedDoctoralResearch} My work at the University of St. Thomas covers archival search for Urarina–Spanish records and software fault diagnosis in simulated drone flights.`}
           actions={[
             { label: 'Discuss Research', href: '/contact?type=research' },
             {
@@ -59,11 +60,12 @@ export default function ResearchPage() {
               Retrieval for low-resource-language archives
             </h3>
             <p className="mt-4 text-sm leading-7 text-text-secondary">
-              Current language research examines hybrid information-retrieval methods for
-              Urarina–Spanish archival material, with work spanning information retrieval,
-              natural language processing, multimodal AI, retrieval-augmented generation,
-              and computational linguistics. The system supports retrieval and alignment
-              research; it is not presented as full machine translation.
+              From December 2025 through August 2026, I designed, built and evaluated
+              a hybrid search system for historical Urarina–Spanish records. I wrote
+              the manuscript for this initial study. IEEE LA-CCI accepted our paper,
+              and my coauthor, Professor Michael Dorin, presented it in November 2026.
+              I continue to study how to search the archive. The system supports
+              retrieval and alignment research. It is not presented as full machine translation.
             </p>
           </article>
           <article
@@ -262,6 +264,35 @@ export default function ResearchPage() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section
+          id={`research-${researchAcknowledgment.id}`}
+          tabIndex={-1}
+          className="scroll-mt-28"
+        >
+          <SectionHeader align="left" title="Acknowledged Research Contributions" />
+          <article className="rounded-[1.75rem] border border-border-subtle bg-background-elevated p-6 shadow-sm">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="secondary">Acknowledgment</Badge>
+              <Badge variant="outline">{researchAcknowledgment.year}</Badge>
+            </div>
+            <h3 className="mt-4 text-xl font-semibold tracking-tight text-text-primary">
+              {researchAcknowledgment.title}
+            </h3>
+            <p className="mt-3 text-sm font-medium text-text-primary">
+              {researchAcknowledgment.authors}
+            </p>
+            <p className="mt-2 text-sm leading-7 text-text-secondary">
+              <cite>{researchAcknowledgment.journal}</cite>
+            </p>
+            <p className="mt-4 text-sm leading-7 text-text-secondary">
+              {researchAcknowledgment.contribution}
+            </p>
+            <ExternalLinkAction href={researchAcknowledgment.doiUrl} className="mt-5">
+              Read the article and acknowledgments
+            </ExternalLinkAction>
+          </article>
         </section>
 
         <section>

@@ -140,6 +140,18 @@ export const conferenceAbstracts: ConferenceAbstract[] = [
   },
 ]
 
+// The authors thank David for data analysis. This is separate from his byline records.
+export const researchAcknowledgment = {
+  id: 'proton-spectra',
+  title: 'Energetic Proton Spectra Measured by the Van Allen Probes',
+  authors: 'D. Summers, R. Shi, M. J. Engebretson, K. Oksavik, J. W. Manweiler, and D. G. Mitchell',
+  journal: 'Journal of Geophysical Research: Space Physics',
+  year: '2017',
+  doiUrl: 'https://doi.org/10.1002/2017JA024484',
+  contribution:
+    'The authors acknowledged my help identifying precipitating proton events in POES satellite data.',
+} as const
+
 export const professionalAffiliations: ProfessionalAffiliation[] = [
   {
     id: 'ieee',

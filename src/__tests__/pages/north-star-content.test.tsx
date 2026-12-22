@@ -5,6 +5,7 @@ import CareerStoryPage from '@/app/experience/career-story/page'
 import ExperiencePage from '@/app/experience/page'
 import Home from '@/app/page'
 import ResearchPage from '@/app/research/page'
+import { peerReviewedPublications, verifiedAuthoredWorkIdentities } from '@/data/research'
 import { getSystemById } from '@/data/systems'
 
 describe('north-star page content', () => {
@@ -31,6 +32,9 @@ describe('north-star page content', () => {
       'The university is transitioning this program to the Data Engineering name.'
     )
     expect(markup).toContain('October 2022 to March 2024')
+    expect(markup).toContain('St. Paul, MN (Hybrid)')
+    expect(markup).toContain('New Brighton, MN')
+    expect(markup).not.toContain('New Brighton, MN (')
     expect(markup).toContain('2014 to 2020')
     expect(markup).toContain('awarded in April 2018')
     expect(markup).toContain('Majors: Mathematics and Computer Science; minor: Physics.')
@@ -48,6 +52,23 @@ describe('north-star page content', () => {
     expect(experience).toContain('Department of Physics')
     expect(experience).toContain('Worked full-time with Professor Mark Engebretson')
     expect(research).toContain('full-time in the summers of 2016 and 2017')
+  })
+
+  test('separates the proton study acknowledgment from the authored work inventory', () => {
+    const experience = renderToStaticMarkup(<ExperiencePage />)
+    const research = renderToStaticMarkup(<ResearchPage />)
+    const doi = 'https://doi.org/10.1002/2017JA024484'
+    const section = research.split('id="research-proton-spectra"')[1]?.split('</section>')[0]
+
+    expect(experience).toContain('href="/research#research-proton-spectra"')
+    expect(section).toContain('Acknowledged Research Contributions')
+    expect(section).toContain('Energetic Proton Spectra Measured by the Van Allen Probes')
+    expect(section).toContain('D. Summers')
+    expect(section).toContain('precipitating proton events in POES satellite data')
+    expect(section).toContain(`href="${doi}"`)
+    expect(section).not.toContain('D. J. Braun')
+    expect(peerReviewedPublications.map(article => article.doiUrl)).not.toContain(doi)
+    expect(Object.keys(verifiedAuthoredWorkIdentities)).not.toContain(doi)
   })
 
   test('preserves all five career chapters on the deeper route', () => {
@@ -97,6 +118,9 @@ describe('north-star page content', () => {
     const markup = renderToStaticMarkup(<ResearchPage />)
 
     expect(markup).toContain('not presented as full machine translation')
+    expect(markup).toContain('From December 2025 through August 2026')
+    expect(markup).toContain('presented it in November 2026')
+    expect(markup).toContain('I continue to study how to search the archive')
     expect(markup).toContain('Accepted Conference Paper')
     expect(markup).toContain('Presented by coauthor Michael Dorin at IEEE LA-CCI 2026.')
     expect(markup).toContain('My proposed doctoral research focuses on reliable AI that checks its conclusions against evidence, beginning with languages that have limited digital resources.')

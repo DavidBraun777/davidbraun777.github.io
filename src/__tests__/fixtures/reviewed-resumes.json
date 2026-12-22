@@ -1,16 +1,16 @@
 {
-  "reviewedOn": "2026-12-21",
-  "review": "Updated the Augsburg appointment to reflect full-time undergraduate space physics research during the summers of 2016 and 2017. Verified strict two-page parsing, text, existing links and rendered pages for both public PDFs.",
+  "reviewedOn": "2026-12-22",
+  "review": "Reviewed separate research acknowledgment, Urarina study and follow-up dates, conference status, work arrangements and profile links. Verified strict two-page parsing, rendered pages and ten links per PDF.",
   "documents": [
     {
       "href": "/resumes/David-J-Braun-Resume-Software-Platform-2026.pdf",
       "pages": 2,
-      "sha256": "38cc08145f373575c0a3c89934d1bdc6ff8c9cacc4eab2cf0c895d1c96bc380f"
+      "sha256": "dfebd4562f361176a021f542ded7de53c4b241afe90521706b62ca4c3b4096d7"
     },
     {
       "href": "/resumes/David-J-Braun-CV-AI-Research-2026.pdf",
       "pages": 2,
-      "sha256": "05fb03ae16e0ad3da7f0f7b4ed8e686e872c71e17d26a26f7a19601d1c61ac8e"
+      "sha256": "ed7018107d0b09adea0f87b5109c1faab23f996bb06e897d961da8792d0aef58"
     }
   ]
 }

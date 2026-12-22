@@ -87,6 +87,10 @@ import type { SearchIndex } from '@/lib/search/types'
 // Reviewed the two Augsburg summer terms against e6fd312. Only the space physics
 // experience record and its result for "research" changed. All 568 destinations
 // and all other results, including their relative order, remain unchanged.
+// Reviewed the Augsburg acknowledgment and work arrangements against c1ac04a.
+// The new acknowledgment adds one record and one result for "research". All
+// 568 existing targets, scores and relative order remain intact. Only the
+// People's Connection snippets for "Next.js" and "VIFG" changed.
 function canonical(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonical)
   if (value && typeof value === 'object') return Object.fromEntries(
@@ -110,10 +114,10 @@ const queries = [
   ["work arrives unevenly",2,"838a2a186ddf11d069b795a3e58217b172fae0d517dffea6f1e1004ad3cbedc9"],
   ["AI",36,"b3fe01db3e9995ccc9cec06c6ebb98d0420ecde6d864c22469a5c0a2b94032fa"],
   ["ML",3,"961686f9c58eb0df13f0e9f7a8d6a374462db1d24cc72790d5d615386890281c"],
-  ["Next.js",12,"3525345bcebc41134fd987d86f7bf0029f6745ef2c24664b6416f8cf9daf4b32"],
+  ["Next.js",12,"3a9741e117a717958e9888b619636b7eb7a7df06dec0334adce26dcb45bb90bb"],
   ["Urarina",1,"8bd51e9b2651570c1fe0c8926a4124211740fbe9a23d48219c952d41a854e866"],
-  ["VIFG",7,"dde44002c6ba93fa217d14f314a24c19f73a6b95d65933ea078b4a09eb4e1c35"],
-  ["research",21,"f1608a7fbe8fb21b496eb43082e1b3982f6772db0245e32cee6f5036852ac8da"],
+  ["VIFG",7,"88c70c1796d6b396e3cfb595fb2751de9d795a03a2cdb81787b5a03c06673bb4"],
+  ["research",22,"daea73291cade727f965d0e5f0f9465ff70f605477fa6a686db54f382d82ee23"],
   ["semantic retrieval",4,"6721883c4454c9a2f0547904fd43be2f675c23b2f2bc6c1c3bce81ab03960d77"],
   ["automation workflow",15,"582ee9c734930496dfee8d3f8c3913a2e94fa7ab1e26ba32d59ca6d30b538459"],
   ["data platform",11,"def0943362c8d8549b032bf74e87f456fc2596711821468a230b9735c899d188"],
@@ -123,11 +127,11 @@ const queries = [
 
 describe('published search compatibility with ba84b4d and reviewed editorial updates', () => {
   test('preserves all public records, destinations and project target metadata', () => {
-    expect(index.records).toHaveLength(568)
-    expect(digest(index)).toBe('19a14090e39c4d17665e2aee5549ae8c6de0f262808ce1762f9c185ecc64ecc9')
+    expect(index.records).toHaveLength(569)
+    expect(digest(index)).toBe('137033944b48b687d79bdea30ef1316ad5fadf5ac87e4cb8023065bb08c8fadd')
     const inventory = index.records.map(record => ({ id: record.id, href: record.href, destination: record.destination, cells: record.cells }))
     expect(index.records.reduce((count, record) => count + Number(!!record.destination) + (record.cells?.length ?? 0), 0)).toBe(611)
-    expect(digest(inventory)).toBe('1e15cf6e0cfffa87ca79ed6e1436914f38c626e8d6275e58b93e0a0f7f332037')
+    expect(digest(inventory)).toBe('505da124349347a8371485ea93e1d12f99c3a8210e9374b2e7429ea15ca3e690')
     const projects = allSystems.map(system => ({ id: system.id, destinations: createProjectContent(system).destinations }))
     expect(digest(projects)).toBe('b0e8539a8956dd4a7180b7128c23c6b4413c8aa7e4370c6ac0128c68ea2f4adc')
   })

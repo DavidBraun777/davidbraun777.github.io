@@ -3,7 +3,7 @@ import { architectureSkillLayers, careerStoryStages } from '@/data/career-story'
 import { certifications, education } from '@/data/education'
 import { experiences } from '@/data/experience'
 import { servicesOffered } from '@/data/profile'
-import { acceptedConferencePapers, conferenceAbstracts, peerReviewedPublications, professionalAffiliations, researchAreas, researchProfileLinks } from '@/data/research'
+import { acceptedConferencePapers, conferenceAbstracts, peerReviewedPublications, professionalAffiliations, researchAcknowledgment, researchAreas, researchProfileLinks } from '@/data/research'
 import { resumeDocuments } from '@/data/resumes'
 import { engagementOffers } from '@/data/services'
 import { allSystems, type FeaturedSystemCaseStudy } from '@/data/systems'
@@ -103,6 +103,13 @@ function researchRecords(): SearchRecord[] {
       description: `${abstract.venue} · ${abstract.abstractNumber} · ${abstract.date}`,
       tags: ['Conference abstract'], headings: [], body: abstract.contributors,
     })),
+    {
+      id: `research-${researchAcknowledgment.id}`, title: researchAcknowledgment.title,
+      href: `/research#research-${researchAcknowledgment.id}`, type: 'Research',
+      description: `Acknowledgment · ${researchAcknowledgment.year}. ${researchAcknowledgment.contribution}`,
+      tags: ['Acknowledgment'], headings: ['Acknowledged Research Contributions'],
+      body: text(researchAcknowledgment.authors, researchAcknowledgment.journal),
+    },
     ...professionalAffiliations.map((affiliation): SearchRecord => ({
       id: `research-${affiliation.id}`, title: affiliation.organization,
       href: `/research#research-${affiliation.id}`, type: 'Research',
